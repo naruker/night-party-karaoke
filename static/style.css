@@ -104,3 +104,21 @@ button:disabled{opacity:.55;cursor:wait}
  .guest-video-card{padding:10px}
 }
 @media(max-width:390px){.year{letter-spacing:0}.brand{font-size:13px}.host-head h1{font-size:26px}.room-code{padding:8px 12px}}
+
+/* Final layout refinements */
+.host-subtitle{margin:4px 0 0;font-size:14px;color:#8a604e}
+.room-code span{display:block;font-size:12px;color:#94694e}
+.screen-label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stage-caption{font-size:10px;letter-spacing:1.5px;color:#b17b52}
+.stage-wrap{position:relative;width:100%}
+.qr-title{font-weight:800;color:#a33b2d;margin-bottom:8px}
+.guest-video-card .queue-head{margin-top:0}
+.guest-video-card .queue-head h2{font-size:17px}
+.guest-video-card .queue-head span{background:#f2dfb4;border-radius:20px;padding:4px 9px;color:#83542f}
+.guest-panel .song-form input{width:100%;flex:auto}
+.guest-panel .song-form button{width:100%}
+@media(max-width:760px){
+ .host-subtitle{font-size:12px}
+ .stage-caption{font-size:8px;letter-spacing:1px}
+ .guest-video-card .queue-head h2{font-size:15px}
+}
