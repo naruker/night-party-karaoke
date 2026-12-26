@@ -1,5 +1,21 @@
 {% extends "base.html" %}{% block content %}
 <section class="guest-panel"><div class="eyebrow">GUEST JUKEBOX · ROOM {{ key }}</div><h1>ขอเพลงที่ชอบ<br><em>แล้วมาร้องด้วยกัน!</em></h1><p>วางลิงก์ YouTube เพลงที่อยากฟัง แล้วรอเพลงขึ้นคิวได้เลย</p>
+<section class="guest-video-card" aria-label="วิดีโอเพลงที่กำลังเล่น">
+  <div class="queue-head"><h2>📺 กำลังเล่นบนเวที</h2><span id="guestPlayStatus">รอเพลง</span></div>
+  <div class="guest-video-frame"><div id="guestPlayer"></div><div id="guestVideoEmpty">🎤<b>รอเจ้าภาพเปิดเพลง</b><small>เมื่อเริ่มเพลง วิดีโอจะแสดงที่นี่</small></div></div>
+  <div id="guestNowPlaying" class="guest-now-playing">ยังไม่มีเพลงที่กำลังเล่น</div>
+  <button id="enableVideoBtn" class="guest-enable-video" disabled>▶ แตะเพื่อเปิดวิดีโอและเสียง</button>
+  <small class="guest-video-note">หมายเหตุ: มือถืออาจต้องแตะปุ่มนี้ก่อนจึงจะเล่นวิดีโอและเสียงได้</small>
+</section>
 <div class="song-form"><input id="songUrl" placeholder="วางลิงก์ YouTube ที่นี่" inputmode="url"><input id="nickname" placeholder="ชื่อเล่นของคุณ (ไม่บังคับ)" maxlength="30"><button id="addBtn">➕ เพิ่มเพลงเข้าคิว</button></div><div id="feedback" class="feedback"></div>
 <div class="queue-head"><h2>🎶 คิวเพลงของพวกเรา</h2><span id="count">0 เพลง</span></div><ol id="queue" class="queue guest-queue"></ol><a class="back-link" href="/">กลับหน้าหลัก</a></section>
-{% endblock %}{% block scripts %}<script src="{{ url_for('static',filename='guest.js') }}"></script>{% endblock %}
+<style>
+.guest-video-card{margin:22px 0;padding:16px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(0,0,0,.22)}
+.guest-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#080808;border-radius:12px;overflow:hidden}
+#guestPlayer{position:absolute;inset:0;width:100%;height:100%}#guestPlayer iframe{width:100%!important;height:100%!important}
+#guestVideoEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#fff;background:#111;text-align:center}
+#guestVideoEmpty small,.guest-video-note{opacity:.72}.guest-now-playing{margin:12px 0;font-weight:700}
+.guest-enable-video{width:100%;padding:13px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+.guest-enable-video:disabled{opacity:.5;cursor:wait}.guest-video-note{display:block;margin-top:9px;font-size:12px}
+</style>
+{% endblock %}{% block scripts %}<script src="https://www.youtube.com/iframe_api"></script><script src="{{ url_for('static',filename='guest.js') }}"></script>{% endblock %}
