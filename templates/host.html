@@ -1,7 +1,46 @@
-{% extends "base.html" %}{% block content %}
-<div class="host-head"><div><div class="eyebrow">HOST CONTROL · ROOM {{ key }}</div><h1 id="roomTitle">เวทีคาราโอเกะ <em>พร้อมลุย!</em></h1></div><div class="room-code">รหัสห้อง <b>{{ key }}</b></div></div>
-<div class="host-layout"><section class="screen-card"><div class="screen-label">🔴 LIVE STAGE</div><div id="player"></div><div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div><div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
-<div class="controls"><button id="nextBtn">⏭ เพลงถัดไป</button><button class="secondary" id="pauseBtn">⏸ พักเพลง</button><button class="secondary" id="playBtn">▶ เล่นต่อ</button></div></section>
-<aside class="side-card"><div class="qr-wrap"><img alt="QR Code สำหรับเพิ่มเพลง" src="data:image/png;base64,{{ qr }}"><b>สแกนเพื่อเพิ่มเพลง</b><small>เปิดกล้องมือถือแล้วสแกนได้เลย</small><a href="{{ guest_url }}">{{ guest_url }}</a></div>
-<div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div><ol id="queue" class="queue"></ol><div class="admin-actions"><button class="secondary" id="clearBtn">ล้างคิว</button><button class="secondary" id="closeBtn">ปิดรับเพลง</button></div><div id="roomStatus" class="status">● เปิดรับเพลง</div></aside></div>
-{% endblock %}{% block scripts %}<script src="https://www.youtube.com/iframe_api"></script><script src="{{ url_for('static',filename='host.js') }}"></script>{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+<div class="host-head">
+  <div>
+    <div class="eyebrow">🎪 HOST CONTROL · ROOM {{ key }}</div>
+    <h1 id="roomTitle">เวทีคาราโอเกะ <em>พร้อมลุย!</em></h1>
+    <p class="host-subtitle">เจ้าภาพควบคุมเวทีและคิวเพลงจากหน้าจอนี้</p>
+  </div>
+  <div class="room-code"><span>รหัสห้อง</span><b>{{ key }}</b></div>
+</div>
+<div class="host-layout">
+  <section class="screen-card">
+    <div class="screen-label"><span>🔴 LIVE STAGE</span><span class="stage-caption">NIGHT PARTY KARAOKE</span></div>
+    <div class="stage-wrap">
+      <div id="player"></div>
+      <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
+    </div>
+    <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
+    <div class="controls">
+      <button id="nextBtn">⏭ เพลงถัดไป</button>
+      <button class="secondary" id="pauseBtn">⏸ พักเพลง</button>
+      <button class="secondary" id="playBtn">▶ เล่นต่อ</button>
+    </div>
+  </section>
+  <aside class="side-card">
+    <div class="qr-wrap">
+      <div class="qr-title">📱 ชวนเพื่อนส่งเพลง</div>
+      <img alt="QR Code สำหรับเพิ่มเพลง" src="data:image/png;base64,{{ qr }}">
+      <b>สแกนเพื่อเพิ่มเพลง</b>
+      <small>เปิดกล้องมือถือแล้วสแกนได้เลย</small>
+      <a href="{{ guest_url }}">{{ guest_url }}</a>
+    </div>
+    <div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div>
+    <ol id="queue" class="queue"></ol>
+    <div class="admin-actions">
+      <button class="secondary" id="clearBtn">ล้างคิว</button>
+      <button class="secondary" id="closeBtn">ปิดรับเพลง</button>
+    </div>
+    <div id="roomStatus" class="status">● เปิดรับเพลง</div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=3"></script>
+{% endblock %}
