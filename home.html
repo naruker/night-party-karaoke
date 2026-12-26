@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="hero-art">🎡 🎠 🎯</div><div class="eyebrow">THAI RETRO FAIR · NEW YEAR CELEBRATION</div>
+<h1>คืนนี้ร้องให้สุด<br><em>หยุดที่เพลงโปรด!</em></h1><p>สร้างห้องคาราโอเกะ แล้วชวนทุกคนสแกน QR เพิ่มเพลงเข้าคิวจากมือถือได้เลย</p>
+<div class="create"><input id="roomName" maxlength="50" value="ปาร์ตี้ปีใหม่ อุ้ยคำอุ้ยแหล้" aria-label="ชื่อห้อง"><button id="createBtn">🎟️ เปิดห้องปาร์ตี้</button></div>
+<div id="result" class="result"></div></section>
+<section class="feature-grid"><article>📱 <b>สแกนแล้วส่งเพลง</b><small>แขกเพิ่มลิงก์ YouTube ได้ทันที ไม่ต้องสมัครสมาชิก</small></article><article>🎶 <b>คิวเพลงรวม</b><small>ทุกคนเห็นรายการเพลงที่รอเล่นแบบอัปเดตอัตโนมัติ</small></article><article>🎤 <b>เจ้าภาพคุมเวที</b><small>ข้ามเพลง เล่นต่อ พักเพลง และปิดรับคิวได้</small></article></section>
+{% endblock %}{% block scripts %}<script>
+document.getElementById('createBtn').onclick=async()=>{const b=document.getElementById('createBtn');b.disabled=true;b.textContent='กำลังเปิดห้อง...';try{const r=await fetch('/api/rooms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('roomName').value})});const d=await r.json();location.href=d.host;}catch(e){alert('เปิดห้องไม่สำเร็จ กรุณาลองใหม่')}finally{b.disabled=false;b.textContent='🎟️ เปิดห้องปาร์ตี้'}};
+</script>{% endblock %}

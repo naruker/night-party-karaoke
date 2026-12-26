@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<section class="guest-panel"><div class="eyebrow">GUEST JUKEBOX · ROOM {{ key }}</div><h1>ขอเพลงที่ชอบ<br><em>แล้วมาร้องด้วยกัน!</em></h1><p>วางลิงก์ YouTube เพลงที่อยากฟัง แล้วรอเพลงขึ้นคิวได้เลย</p>
+<div class="song-form"><input id="songUrl" placeholder="วางลิงก์ YouTube ที่นี่" inputmode="url"><input id="nickname" placeholder="ชื่อเล่นของคุณ (ไม่บังคับ)" maxlength="30"><button id="addBtn">➕ เพิ่มเพลงเข้าคิว</button></div><div id="feedback" class="feedback"></div>
+<div class="queue-head"><h2>🎶 คิวเพลงของพวกเรา</h2><span id="count">0 เพลง</span></div><ol id="queue" class="queue guest-queue"></ol><a class="back-link" href="/">กลับหน้าหลัก</a></section>
+{% endblock %}{% block scripts %}<script src="{{ url_for('static',filename='guest.js') }}"></script>{% endblock %}

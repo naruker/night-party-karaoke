@@ -1,0 +1,11 @@
+let player=null, ready=false, lastVideo=null, state=null;
+function onYouTubeIframeAPIReady(){player=new YT.Player('player',{height:'100%',width:'100%',videoId:'',playerVars:{autoplay:1,controls:1,rel:0},events:{onReady:()=>{ready=true;},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED) control('next');}}});}
+async function control(action,id){await fetch(`/api/rooms/${PARTY_KEY}/control`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id})});refresh();}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(d){state=d;document.getElementById('roomTitle').innerHTML=`${esc(d.name)} <em>พร้อมลุย!</em>`;document.getElementById('count').textContent=d.queue.length+' เพลง';document.getElementById('queue').innerHTML=d.queue.map((s,i)=>`<li><span class="num">${i+1}</span><span class="song"><b>${esc(s.title)}</b><small>ขอโดย ${esc(s.by)}</small></span><button class="tiny" onclick="control('remove','${s.id}')">✕</button></li>`).join('')||'<li class="empty-queue">ยังไม่มีเพลงในคิว</li>';
+document.getElementById('nowPlaying').textContent=d.current?'🎤 กำลังเล่น: '+d.current.title:'ยังไม่มีเพลงที่กำลังเล่น';document.getElementById('emptyStage').style.display=d.current?'none':'flex';document.getElementById('roomStatus').textContent=d.closed?'● ปิดรับเพลงแล้ว':'● เปิดรับเพลง';document.getElementById('closeBtn').textContent=d.closed?'เปิดรับเพลง':'ปิดรับเพลง';
+if(d.current && ready && d.current.videoId!==lastVideo){lastVideo=d.current.videoId;player.loadVideoById(d.current.videoId);} if(!d.current){lastVideo=null;if(ready)player.stopVideo();}
+}
+async function refresh(){try{const r=await fetch(`/api/rooms/${PARTY_KEY}`);if(r.ok)render(await r.json());}catch(e){}}
+document.getElementById('nextBtn').onclick=()=>control('next');document.getElementById('pauseBtn').onclick=()=>{if(ready)player.pauseVideo();control('pause')};document.getElementById('playBtn').onclick=()=>{if(ready)player.playVideo();control('play')};document.getElementById('clearBtn').onclick=()=>control('clear');document.getElementById('closeBtn').onclick=()=>control(state&&state.closed?'open':'close');
+refresh();setInterval(refresh,1800);

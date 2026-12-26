@@ -1,0 +1,6 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9e2024"><title>Night Party อุ้ยคำอุ้ยแหล้ KARAOKE 🤘</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<div class="bulbs"></div><header class="top"><a class="brand" href="/">🎪 Night Party <span>อุ้ยคำอุ้ยแหล้</span> KARAOKE 🤘</a><span class="year">HAPPY NEW YEAR ✨</span></header>
+<main>{% block content %}{% endblock %}</main><footer>จัดเต็มความสนุก ส่งท้ายปีเก่าต้อนรับปีใหม่ · Powered by <a href="https://github.com/Tonwalter888/WaterMusic" target="_blank" rel="noreferrer">WaterMusic</a> · GPL-3.0-or-later</footer>
+<script>window.PARTY_KEY={{ (key if key is defined else '')|tojson }};</script>{% block scripts %}{% endblock %}</body></html>
