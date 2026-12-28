@@ -132,3 +132,10 @@ button:disabled{opacity:.55;cursor:wait}
 
 /* Thai party DJ voice announcement */
 .dj-announcement{margin:-2px 4px 12px;padding:9px 12px;border-radius:10px;background:#fff0c7;border:1px dashed #d6a85c;color:#8c3827;font-size:13px;font-weight:600;min-height:38px}
+
+/* Always-visible muted video screens for queued songs */
+.mini-preview{flex:0 0 100%;width:100%;aspect-ratio:16/9;max-height:170px;background:#160f0e;border:1px solid #d6a85c;border-radius:10px;overflow:hidden;margin:7px 0 4px}
+.mini-preview iframe{width:100%;height:100%;border:0;display:block}
+.queue-song{flex-wrap:wrap;align-items:flex-start}
+.queue-song .song{padding-top:3px}
+@media(max-width:760px){.mini-preview{max-height:150px}}
