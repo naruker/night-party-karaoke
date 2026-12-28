@@ -1,23 +1,31 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="host-head">
-  <div>
-    <div class="eyebrow">🎪 HOST CONTROL · ROOM {{ key }}</div>
+  <div class="host-title">
+    <div class="eyebrow">🎪 NIGHT PARTY · ROOM {{ key }}</div>
     <h1 id="roomTitle">เวทีคาราโอเกะ <em>พร้อมลุย!</em></h1>
-    <p class="host-subtitle">เจ้าภาพควบคุมเวทีและคิวเพลงจากหน้าจอนี้</p>
   </div>
-  <div class="room-code"><span>รหัสห้อง</span><b>{{ key }}</b></div>
+  <div class="host-top-right">
+    <div class="room-code"><span>รหัสห้อง</span><b>{{ key }}</b></div>
+    <div class="qr-wrap">
+      <div class="qr-title">📱 สแกนเพื่อขอเพลง</div>
+      <img alt="QR Code สำหรับเพิ่มเพลง" src="data:image/png;base64,{{ qr }}">
+      <small>เปิดกล้องมือถือเพื่อเพิ่มเพลง</small>
+    </div>
+  </div>
 </div>
 <div class="host-layout">
   <section class="screen-card">
-    <div class="screen-label"><span>🔴 LIVE STAGE</span><span class="stage-caption">NIGHT PARTY KARAOKE</span></div>
+    <div class="screen-label"><span>🔴 LIVE STAGE</span><span class="stage-caption">NOW PLAYING</span></div>
     <div class="stage-wrap">
       <div id="player"></div>
       <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
     </div>
     <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
-    <button id="voiceEnableBtn" class="secondary" type="button" onclick="enableSpeech()">🔊 เปิดใช้งานเสียงประกาศ</button>
-    <div id="djAnnouncement" class="dj-announcement" aria-live="polite">🎙️ ดีเจพร้อมประกาศชื่อเพลงและผู้ขอเพลง</div>
+    <div class="dj-tools">
+      <button id="voiceEnableBtn" class="secondary" type="button" onclick="enableSpeech()">🔊 เปิดใช้งานเสียงประกาศ</button>
+      <div id="djAnnouncement" class="dj-announcement" aria-live="polite">🎙️ ดีเจพร้อมประกาศชื่อเพลงและผู้ขอเพลง</div>
+    </div>
     <div class="controls">
       <button id="nextBtn">⏭ เพลงถัดไป</button>
       <button class="secondary" id="pauseBtn">⏸ พักเพลง</button>
@@ -25,12 +33,6 @@
     </div>
   </section>
   <aside class="side-card">
-    <div class="qr-wrap">
-      <div class="qr-title">📱 ชวนเพื่อนส่งเพลง</div>
-      <img alt="QR Code สำหรับเพิ่มเพลง" src="data:image/png;base64,{{ qr }}">
-      <b>สแกนเพื่อเพิ่มเพลง</b><small>เปิดกล้องมือถือแล้วสแกนได้เลย</small>
-      <a href="{{ guest_url }}">{{ guest_url }}</a>
-    </div>
     <div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div>
     <ol id="queue" class="queue"></ol>
     <div class="admin-actions">
