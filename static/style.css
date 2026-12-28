@@ -129,3 +129,6 @@ button:disabled{opacity:.55;cursor:wait}
 .mini-preview{flex:0 0 100%;width:100%;aspect-ratio:16/9;max-height:190px;background:#160f0e;border-radius:10px;overflow:hidden;margin:4px 0 2px}
 .mini-preview iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:390px){.preview-toggle{font-size:10px;padding:5px 6px}.queue-song{gap:7px}}
+
+/* Thai party DJ voice announcement */
+.dj-announcement{margin:-2px 4px 12px;padding:9px 12px;border-radius:10px;background:#fff0c7;border:1px dashed #d6a85c;color:#8c3827;font-size:13px;font-weight:600;min-height:38px}
