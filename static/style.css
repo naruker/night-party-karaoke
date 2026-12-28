@@ -311,3 +311,10 @@ button:disabled{opacity:.55;cursor:wait}
  .guest-page .guest-queue .song small{font-size:9px}
  .guest-page .guest-panel>.queue-head h2{font-size:14px}
 }
+
+
+/* Desktop-only manual stage expansion controls */
+.desktop-expand-btn{display:inline-flex;align-items:center;gap:6px}
+.stage-exit-btn{position:fixed;z-index:1100;top:18px;right:20px;padding:10px 16px;background:rgba(255,245,220,.94);color:#54251f;border:1px solid #f3d28b;box-shadow:0 3px 14px #0008;font-size:14px}
+.host-page.stage-expanded .stage-exit-btn{display:inline-flex}
+@media(max-width:760px){.desktop-expand-btn,.stage-exit-btn{display:none!important}}
