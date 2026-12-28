@@ -27,11 +27,13 @@
       <div id="djAnnouncement" class="dj-announcement" aria-live="polite">🎙️ ดีเจพร้อมประกาศชื่อเพลงและผู้ขอเพลง</div>
     </div>
     <div class="controls">
+      <button class="secondary desktop-expand-btn" id="expandStageBtn" type="button">⛶ ขยายจอ</button>
       <button id="nextBtn">⏭ เพลงถัดไป</button>
       <button class="secondary" id="pauseBtn">⏸ พักเพลง</button>
       <button class="secondary" id="playBtn">▶ เล่นต่อ</button>
     </div>
   </section>
+  <button class="stage-exit-btn" id="exitStageBtn" type="button" hidden>⤢ ย่อจอกลับ</button>
   <aside class="side-card">
     <div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div>
     <ol id="queue" class="queue"></ol>
@@ -45,5 +47,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=9"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=10"></script>
 {% endblock %}
