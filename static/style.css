@@ -122,3 +122,10 @@ button:disabled{opacity:.55;cursor:wait}
  .stage-caption{font-size:8px;letter-spacing:1px}
  .guest-video-card .queue-head h2{font-size:15px}
 }
+
+/* On-demand muted queue video previews */
+.queue-song{flex-wrap:wrap}
+.preview-toggle{flex:none;padding:5px 8px;font-size:11px;line-height:1.4;background:linear-gradient(135deg,#36794e,#245b3b);box-shadow:0 2px 0 #19432b;border-radius:9px;white-space:nowrap}
+.mini-preview{flex:0 0 100%;width:100%;aspect-ratio:16/9;max-height:190px;background:#160f0e;border-radius:10px;overflow:hidden;margin:4px 0 2px}
+.mini-preview iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:390px){.preview-toggle{font-size:10px;padding:5px 6px}.queue-song{gap:7px}}
