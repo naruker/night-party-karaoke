@@ -139,3 +139,81 @@ button:disabled{opacity:.55;cursor:wait}
 .queue-song{flex-wrap:wrap;align-items:flex-start}
 .queue-song .song{padding-top:3px}
 @media(max-width:760px){.mini-preview{max-height:150px}}
+
+/* Full-screen TV host view: uploaded party photo background and compact queue rail */
+.host-page{min-height:100vh;background:#140f12 url('/static/night-party-background.jpg') center center/cover fixed no-repeat;color:#fff7e8;overflow:hidden}
+.host-page:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(8,8,12,.68),rgba(8,8,12,.28) 65%,rgba(8,8,12,.62));pointer-events:none;z-index:0}
+.host-page .bulbs,.host-page>.top,.host-page>footer{display:none}
+.host-page main{position:relative;z-index:1;width:100%;max-width:none;height:100vh;margin:0;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.host-page .host-head{margin:0;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.host-page .host-title{min-width:0}
+.host-page .host-head .eyebrow{color:#ffe08a;font-size:11px}
+.host-page .host-head h1{font-size:clamp(23px,2.6vw,38px);margin:2px 0;color:#fff}
+.host-page .host-head h1 em{color:#ffcf65;text-shadow:1px 2px #762d25}
+.host-page .host-top-right{display:flex;align-items:center;gap:12px;flex:none}
+.host-page .room-code{background:#fff8e8eF;border:2px dashed #d89b42;padding:7px 12px;text-align:center}
+.host-page .room-code span{font-size:10px}
+.host-page .room-code b{font-size:20px}
+.host-page .qr-wrap{display:grid;grid-template-columns:auto 78px;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:right;padding:5px 8px;background:#fff8e8;border:2px solid #efc76f;border-radius:12px;color:#71321f}
+.host-page .qr-title{grid-column:1;grid-row:1;font-size:12px;margin:0}
+.host-page .qr-wrap img{grid-column:2;grid-row:1/3;width:74px;height:74px;margin:0;border:4px solid white;border-radius:7px}
+.host-page .qr-wrap small{grid-column:1;grid-row:2;font-size:10px;line-height:1.3;color:#765044}
+.host-page .host-layout{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(230px,25%);gap:12px;align-items:stretch}
+.host-page .screen-card,.host-page .side-card{min-height:0;border:1px solid rgba(255,220,145,.5);border-radius:16px;background:rgba(24,17,19,.72);backdrop-filter:blur(8px);padding:12px;box-shadow:0 8px 28px #0005;color:#fff5df}
+.host-page .screen-card{display:flex;flex-direction:column}
+.host-page .screen-label{color:#ffdc82;margin-bottom:6px;font-size:12px}
+.host-page .stage-caption{color:#f7dca7}
+.host-page .stage-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.host-page #player{width:100%;height:100%;aspect-ratio:16/9;max-height:calc(100vh - 245px);background:#050505;border-radius:12px;overflow:hidden}
+.host-page #player iframe{width:100%;height:100%;border:0}
+.host-page .empty-stage{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto;border-radius:12px;background:radial-gradient(circle at center,#8f3438dd,#211319ee 72%);font-size:42px}
+.host-page .empty-stage b{font-size:22px}
+.host-page .empty-stage small{font-size:13px}
+.host-page .now-playing{color:#fff0c6;padding:7px 3px;min-height:34px;font-size:15px}
+.host-page .dj-tools{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.host-page #voiceEnableBtn{font-size:12px;padding:8px 12px;white-space:nowrap}
+.host-page .dj-announcement{flex:1;margin:0;min-height:34px;padding:7px 10px;background:#fff0c7;color:#78351f;font-size:12px}
+.host-page .controls{gap:8px}
+.host-page .controls button{padding:10px 17px;font-size:14px}
+.host-page .side-card{display:flex;flex-direction:column;overflow:hidden}
+.host-page .queue-head{margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #ffffff30}
+.host-page .queue-head h2{font-size:20px;color:#ffdf8c}
+.host-page .queue-head span{color:#ffe8bd}
+.host-page .queue{flex:1;min-height:0;max-height:none;overflow:auto;padding-right:3px}
+.host-page .queue li{border-bottom:1px solid #ffffff28;padding:7px 2px;gap:7px}
+.host-page .num{width:24px;height:24px;background:#f1ce77;color:#5c2b20;font-size:12px}
+.host-page .song b{font-size:12px;color:#fff}
+.host-page .song small{font-size:10px;color:#f2d7b2}
+.host-page .tiny{padding:3px 7px;font-size:10px}
+.host-page .mini-preview{flex:0 0 116px;width:116px;height:66px;max-height:66px;aspect-ratio:16/9;margin:3px 0 2px 31px;border:1px solid #d5ad64}
+.host-page .mini-preview iframe{width:100%;height:100%}
+.host-page .admin-actions{margin-top:8px}
+.host-page .admin-actions button{font-size:11px;padding:7px}
+.host-page .status{color:#b9efb8;font-size:11px;margin-top:7px}
+@media(max-width:760px){
+ .host-page{overflow:auto;background-attachment:scroll}
+ .host-page main{height:auto;min-height:100vh;padding:10px;gap:8px}
+ .host-page .host-head{align-items:flex-start;min-height:0}
+ .host-page .host-top-right{gap:6px}
+ .host-page .room-code{display:none}
+ .host-page .host-layout{grid-template-columns:1fr;gap:9px}
+ .host-page .screen-card{min-height:55vh}
+ .host-page #player{height:auto;aspect-ratio:16/9;max-height:none}
+ .host-page .side-card{max-height:40vh}
+ .host-page .queue{max-height:28vh}
+ .host-page .qr-wrap{grid-template-columns:auto 62px;padding:4px 6px}
+ .host-page .qr-wrap img{width:60px;height:60px}
+ .host-page .qr-title{font-size:10px}
+ .host-page .qr-wrap small{font-size:9px}
+ .host-page .dj-tools{align-items:stretch;flex-direction:column;gap:5px}
+ .host-page #voiceEnableBtn{align-self:flex-start}
+ .host-page .controls button{flex:1}
+}
+@media(min-width:761px) and (max-height:650px){
+ .host-page main{padding:7px 10px}
+ .host-page .host-head{min-height:64px}
+ .host-page .host-layout{grid-template-columns:minmax(0,1fr) 24%}
+ .host-page #player{max-height:calc(100vh - 205px)}
+ .host-page .screen-card,.host-page .side-card{padding:8px}
+ .host-page .mini-preview{display:none}
+}
