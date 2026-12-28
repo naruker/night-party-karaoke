@@ -16,6 +16,7 @@
       <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
     </div>
     <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
+    <div id="djAnnouncement" class="dj-announcement" aria-live="polite">🎙️ ดีเจพร้อมประกาศชื่อเพลงและผู้ขอเพลง</div>
     <div class="controls">
       <button id="nextBtn">⏭ เพลงถัดไป</button>
       <button class="secondary" id="pauseBtn">⏸ พักเพลง</button>
@@ -26,8 +27,7 @@
     <div class="qr-wrap">
       <div class="qr-title">📱 ชวนเพื่อนส่งเพลง</div>
       <img alt="QR Code สำหรับเพิ่มเพลง" src="data:image/png;base64,{{ qr }}">
-      <b>สแกนเพื่อเพิ่มเพลง</b>
-      <small>เปิดกล้องมือถือแล้วสแกนได้เลย</small>
+      <b>สแกนเพื่อเพิ่มเพลง</b><small>เปิดกล้องมือถือแล้วสแกนได้เลย</small>
       <a href="{{ guest_url }}">{{ guest_url }}</a>
     </div>
     <div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div>
@@ -42,5 +42,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=4"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=5"></script>
 {% endblock %}
