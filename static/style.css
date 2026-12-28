@@ -268,3 +268,46 @@ button:disabled{opacity:.55;cursor:wait}
 .guest-page .back-link,.guest-page footer a{color:#ffe0f3}
 .guest-page footer{color:#f8e9ff;text-shadow:0 1px 5px #291c48}
 @media(max-width:760px){.guest-page{background-attachment:scroll}.guest-page:after{height:16vh}}
+
+/* Guest queue compact layout: prioritize shared waiting list visibility */
+.guest-page main{max-width:1100px;padding-top:14px;padding-bottom:24px}
+.guest-page .guest-panel{max-width:980px;margin:10px auto;padding:24px 30px}
+.guest-page .guest-panel h1{font-size:clamp(28px,4vw,44px);margin:6px 0}
+.guest-page .guest-panel>p{font-size:14px;margin:5px 0 12px}
+.guest-page .guest-video-card{max-width:560px;margin:12px auto;padding:10px 12px}
+.guest-page .guest-video-card .queue-head{margin:0 0 6px}
+.guest-page .guest-video-card .queue-head h2{font-size:14px}
+.guest-page .guest-video-frame{max-height:190px;aspect-ratio:16/9;width:100%;max-width:340px;margin:0 auto}
+.guest-page .guest-now-playing{font-size:12px;margin:6px 0}
+.guest-page .guest-enable-video{max-width:340px;padding:8px 12px;font-size:13px}
+.guest-page .guest-video-note{font-size:10px;margin-top:5px}
+.guest-page .song-form{max-width:720px;margin:12px auto;grid-template-columns:minmax(0,1fr) minmax(130px,.55fr) auto;gap:8px;align-items:center}
+.guest-page .song-form input{padding:10px 12px;font-size:14px}
+.guest-page .song-form button{width:auto;padding:10px 14px;font-size:14px;white-space:nowrap}
+.guest-page .feedback{min-height:18px;font-size:12px}
+.guest-page .guest-panel>.queue-head{margin:8px 0 4px;padding:8px 12px;background:rgba(255,255,255,.55);border:1px solid #d8b6df;border-radius:10px}
+.guest-page .guest-panel>.queue-head h2{font-size:16px}
+.guest-page .guest-panel>.queue-head span{font-size:11px}
+.guest-page .guest-queue{height:min(44vh,480px);max-height:480px;min-height:190px;overflow-y:auto;overscroll-behavior:contain;padding:0 8px;background:rgba(255,255,255,.64);border:1px solid #d9c4e5;border-radius:12px;scrollbar-width:thin}
+.guest-page .guest-queue li{min-height:38px;padding:5px 4px;gap:8px;border-bottom:1px solid #ddcce5}
+.guest-page .guest-queue .num{width:23px;height:23px;font-size:11px}
+.guest-page .guest-queue .song b{font-size:12px;line-height:1.25}
+.guest-page .guest-queue .song small{font-size:10px;line-height:1.2}
+.guest-page .guest-queue .current-song{background:#d9f4ef}
+.guest-page .back-link{margin-top:12px;font-size:12px}
+@media(max-width:760px){
+ .guest-page main{padding:8px 10px 16px}
+ .guest-page .guest-panel{margin:5px auto;padding:17px 13px;max-width:100%}
+ .guest-page .guest-panel h1{font-size:30px}
+ .guest-page .guest-panel>p{font-size:12px;line-height:1.45;margin-bottom:8px}
+ .guest-page .guest-video-card{max-width:100%;margin:8px 0;padding:8px}
+ .guest-page .guest-video-frame{max-width:280px;max-height:158px}
+ .guest-page .song-form{grid-template-columns:1fr 1fr;margin:9px auto;gap:7px}
+ .guest-page .song-form input{font-size:12px;padding:9px}
+ .guest-page .song-form button{grid-column:1/-1;width:100%;font-size:13px;padding:9px}
+ .guest-page .guest-queue{height:42vh;max-height:420px;min-height:180px}
+ .guest-page .guest-queue li{min-height:35px;padding:4px 2px}
+ .guest-page .guest-queue .song b{font-size:11px}
+ .guest-page .guest-queue .song small{font-size:9px}
+ .guest-page .guest-panel>.queue-head h2{font-size:14px}
+}
