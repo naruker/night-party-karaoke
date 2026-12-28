@@ -226,3 +226,45 @@ button:disabled{opacity:.55;cursor:wait}
 .host-page.stage-expanded #player{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
 .host-page.stage-expanded #player iframe{width:100%;height:100%}
 .host-page.stage-expanded .empty-stage{display:none!important}
+
+/* Guest page: 1980s pastel disco / vintage synthwave */
+.guest-page{min-height:100vh;color:#352344;background:
+ radial-gradient(circle at 50% 7%,rgba(255,255,255,.96) 0 1px,transparent 2px) 0 0/46px 46px,
+ radial-gradient(circle at 82% 14%,rgba(255,235,174,.85),transparent 16%),
+ radial-gradient(circle at 12% 28%,rgba(255,166,214,.8),transparent 24%),
+ radial-gradient(circle at 90% 75%,rgba(125,220,235,.72),transparent 25%),
+ linear-gradient(145deg,#211d50 0%,#654a87 34%,#b56f9f 62%,#4c7f9d 100%);
+ background-attachment:fixed}
+.guest-page:before{content:"";position:fixed;z-index:0;pointer-events:none;inset:0;background:
+ radial-gradient(circle at 50% -7%,rgba(255,255,255,.95) 0 2px,transparent 3px),
+ repeating-conic-gradient(from 0deg at 50% -7%,rgba(255,239,185,.13) 0deg 4deg,transparent 4deg 15deg),
+ linear-gradient(180deg,transparent 0 58%,rgba(20,18,54,.22) 100%)}
+.guest-page:after{content:"";position:fixed;z-index:0;pointer-events:none;left:0;right:0;bottom:0;height:28vh;opacity:.42;background:
+ repeating-linear-gradient(90deg,transparent 0 9.8%,rgba(255,255,255,.28) 10% 10.2%),
+ repeating-linear-gradient(0deg,transparent 0 24%,rgba(255,255,255,.25) 24.5% 25%);transform:perspective(230px) rotateX(48deg);transform-origin:bottom}
+.guest-page>.top,.guest-page>main,.guest-page>footer{position:relative;z-index:1}
+.guest-page .top{color:#fff}
+.guest-page .brand{color:#fff;text-shadow:0 2px 12px #26143f}
+.guest-page .brand span{color:#ffd0ef}
+.guest-page .year{background:linear-gradient(135deg,#f5a7d4,#8bd8e8);color:#30224c;box-shadow:0 3px 0 #34234d}
+.guest-page .guest-panel{background:linear-gradient(145deg,rgba(255,250,255,.94),rgba(229,247,255,.9));border:2px solid rgba(255,255,255,.85);box-shadow:0 16px 45px rgba(19,13,51,.38),0 0 0 6px rgba(255,191,230,.2);backdrop-filter:blur(12px)}
+.guest-page .guest-panel:before{border:1px dashed rgba(150,105,181,.55)}
+.guest-page .eyebrow{color:#8156a4}
+.guest-page h1{color:#48305f}
+.guest-page h1 em{color:#d56aa9;text-shadow:2px 2px #c4f1f5}
+.guest-page p{color:#675576}
+.guest-page .guest-video-card{background:linear-gradient(145deg,#f9e9f7,#e3f7fb);border:2px solid #d6a7d4;box-shadow:0 7px 18px #61436a1a}
+.guest-page .guest-video-card .queue-head h2,.guest-page .guest-now-playing{color:#593d70}
+.guest-page .guest-video-card .queue-head span{background:#d7f3f2;color:#5b4a79}
+.guest-page .guest-enable-video,.guest-page .song-form button{background:linear-gradient(135deg,#e88fbd,#8c80c8 55%,#67c6d0);color:#fff;box-shadow:0 4px 0 #65518c}
+.guest-page .song-form input{border:2px solid #d5b0dc;background:rgba(255,255,255,.94);color:#40304f}
+.guest-page .song-form input:focus{border-color:#8f79c8;box-shadow:0 0 0 3px #e5b6e866}
+.guest-page .queue-head h2{color:#56396f}
+.guest-page .queue li{border-color:#e1cce6}
+.guest-page .num{background:#d9c6f1;color:#553e78}
+.guest-page .current-song{background:#e5f7f5}
+.guest-page .song small{color:#806a91}
+.guest-page .feedback{color:#477f79}
+.guest-page .back-link,.guest-page footer a{color:#ffe0f3}
+.guest-page footer{color:#f8e9ff;text-shadow:0 1px 5px #291c48}
+@media(max-width:760px){.guest-page{background-attachment:scroll}.guest-page:after{height:16vh}}
