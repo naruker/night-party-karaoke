@@ -34,6 +34,14 @@
   </section>
   <aside class="side-card">
     <div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div>
+    <div class="host-add-song">
+      <label for="hostSongUrl">➕ เพิ่มเพลงโดยเจ้าภาพ</label>
+      <div class="host-song-form">
+        <input id="hostSongUrl" type="url" placeholder="วางลิงก์ YouTube ที่นี่" autocomplete="off">
+        <button id="hostAddBtn" type="button">เพิ่มเพลง</button>
+      </div>
+      <div id="hostAddFeedback" class="host-add-feedback" aria-live="polite"></div>
+    </div>
     <ol id="queue" class="queue"></ol>
     <div class="admin-actions">
       <button class="secondary" id="clearBtn">ล้างคิว</button>
@@ -45,5 +53,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=9"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=10"></script>
 {% endblock %}
