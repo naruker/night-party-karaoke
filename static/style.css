@@ -416,28 +416,3 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poster-yellow);
  .host-page .stage-overlay-controls button{font-size:10px;padding:6px 9px}
  .host-page.stage-expanded .stage-overlay-controls{top:9px;right:9px}
 }
-
-
-/* Host karaoke lyrics overlay and LRC upload */
-.host-page .stage-wrap{position:relative}
-.host-page .karaoke-lyrics{display:none;position:absolute;z-index:8;left:3%;right:3%;bottom:3%;padding:8px 16px;border-radius:12px;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(15,5,24,.18),rgba(15,5,24,.88));text-shadow:0 2px 4px #000;font-weight:700;line-height:1.35}
-.host-page .karaoke-lyrics.has-lyrics{display:block}
-.host-page .lyric-line{min-height:1.35em;font-size:clamp(14px,2vw,26px);color:#fff;opacity:.72}
-.host-page .lyric-line.active{font-size:clamp(18px,2.5vw,34px);color:#fff13d;opacity:1;text-shadow:0 2px 0 #9d176c,0 0 10px #ff3ca8}
-.host-page .lyric-line.past{opacity:.42;font-size:clamp(12px,1.5vw,20px)}
-.host-page .lyrics-upload{margin:2px 0 8px;padding:8px 10px;border:1px solid rgba(255,220,145,.35);border-radius:10px;background:rgba(255,248,226,.07)}
-.host-page .lyrics-upload label{display:block;margin-bottom:5px;color:#f5ff9a;font-size:12px;font-weight:700}
-.host-page .lyrics-upload-row{display:flex;gap:7px;align-items:center}
-.host-page .lyrics-upload input{min-width:0;flex:1;color:#fff0c6;font-size:11px}
-.host-page .lyrics-upload button{padding:7px 11px;font-size:11px;white-space:nowrap}
-.host-page .lyrics-upload-status{margin-top:4px;color:#ffe1a4;font-size:10px}
-.host-page.stage-expanded .lyrics-upload{display:none}
-.host-page.stage-expanded .karaoke-lyrics{left:5%;right:5%;bottom:5%;padding:12px 20px}
-@media(max-width:760px){
- .host-page .karaoke-lyrics{left:2%;right:2%;bottom:2%;padding:6px 8px}
- .host-page .lyric-line{font-size:14px}
- .host-page .lyric-line.active{font-size:19px}
- .host-page .lyrics-upload-row{align-items:stretch;flex-direction:column}
- .host-page .lyrics-upload input{width:100%}
- .host-page .lyrics-upload button{width:100%}
-}
