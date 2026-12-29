@@ -19,10 +19,13 @@
     <div class="screen-label"><span>🔴 LIVE STAGE</span><span class="stage-caption">NOW PLAYING</span></div>
     <div class="stage-wrap">
       <div id="player"></div>
+      <div id="karaokeCaption" class="karaoke-caption" aria-live="polite" aria-atomic="true"></div>
       <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
     </div>
     <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
     <div class="dj-tools">
+      <button id="captionToggleBtn" class="secondary" type="button">🎤 เปิดคำบรรยายเสียงทดลอง</button>
+      <div id="captionStatus" class="caption-status" aria-live="polite">ปิดอยู่ · ใช้ไมโครโฟนรับเสียงเพลงจากลำโพง</div>
       <button id="voiceEnableBtn" class="secondary" type="button" onclick="enableSpeech()">🔊 เปิดใช้งานเสียงประกาศ</button>
       <div id="djAnnouncement" class="dj-announcement" aria-live="polite">🎙️ ดีเจพร้อมประกาศชื่อเพลงและผู้ขอเพลง</div>
     </div>
@@ -54,4 +57,6 @@
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="{{ url_for('static',filename='host.js') }}?v=10"></script>
+<script src="{{ url_for('static',filename='host-captions.js') }}?v=1"></script>
+<link rel="stylesheet" href="{{ url_for('static',filename='host-captions.css') }}?v=1">
 {% endblock %}
