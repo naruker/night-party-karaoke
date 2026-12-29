@@ -20,8 +20,17 @@
     <div class="stage-wrap">
       <div id="player"></div>
       <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
+      <div id="karaokeLyrics" class="karaoke-lyrics" aria-live="polite" aria-atomic="true"></div>
     </div>
     <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
+    <div class="lyrics-upload">
+      <label for="lyricsFile">🎼 อัปโหลดเนื้อเพลงของเพลงที่กำลังเล่น (.LRC)</label>
+      <div class="lyrics-upload-row">
+        <input id="lyricsFile" type="file" accept=".lrc,text/plain">
+        <button id="lyricsUploadBtn" class="secondary" type="button">อัปโหลดเนื้อเพลง</button>
+      </div>
+      <div id="lyricsUploadStatus" class="lyrics-upload-status" aria-live="polite">เลือกไฟล์ LRC ที่มีเวลาแต่ละบรรทัด เพื่อให้เนื้อเพลงเลื่อนตรงจังหวะ</div>
+    </div>
     <div class="stage-overlay-controls">
       <button id="stageSizeBtn" class="secondary" type="button" aria-pressed="false">⛶ ขยายจอ</button>
       <button id="stageNextBtn" type="button">⏭ เพลงถัดไป</button>
