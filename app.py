@@ -6,7 +6,6 @@ from psycopg.types.json import Jsonb
 import psycopg
 import secrets, threading, time, os, logging, json
 import qrcode
-import re
 from io import BytesIO
 import base64
 

@@ -21,9 +21,10 @@
       <div id="player"></div>
       <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
     </div>
-    <div class="stage-overlay-controls">
-      <button id="stageSizeBtn" class="secondary" type="button" aria-pressed="false">⛶ ขยายจอ</button>
-      <button id="stageNextBtn" type="button">⏭ เพลงถัดไป</button>
+    <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
+    <div class="dj-tools">
+      <button id="voiceEnableBtn" class="secondary" type="button" onclick="enableSpeech()">🔊 เปิดใช้งานเสียงประกาศ</button>
+      <div id="djAnnouncement" class="dj-announcement" aria-live="polite">🎙️ ดีเจพร้อมประกาศชื่อเพลงและผู้ขอเพลง</div>
     </div>
     <div class="controls">
       <button id="nextBtn">⏭ เพลงถัดไป</button>
@@ -51,6 +52,6 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script src="{{ url_for('static',filename='host.js') }}?v=17"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=10"></script>
 {% endblock %}

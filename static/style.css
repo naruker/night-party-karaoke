@@ -167,7 +167,6 @@ button:disabled{opacity:.55;cursor:wait}
 .host-page #player{width:100%;height:100%;aspect-ratio:16/9;max-height:calc(100vh - 245px);background:#050505;border-radius:12px;overflow:hidden}
 .host-page #player iframe{width:100%;height:100%;border:0}
 .host-page .empty-stage{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto;border-radius:12px;background:radial-gradient(circle at center,#8f3438dd,#211319ee 72%);font-size:42px}
-.host-page #emptyStage[hidden]{display:none!important}
 .host-page .empty-stage b{font-size:22px}
 .host-page .empty-stage small{font-size:13px}
 .host-page .now-playing{color:#fff0c6;padding:7px 3px;min-height:34px;font-size:15px}
@@ -404,16 +403,4 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poster-yellow);
 @media(min-width:761px) and (max-height:650px){
  .host-page .qr-wrap{grid-template-columns:auto 90px}
  .host-page .qr-wrap img{width:86px;height:86px}
-}
-
-
-/* Host screen controls: manual resize and skip remain available during playback */
-.host-page .stage-overlay-controls{position:static;z-index:20;display:flex;justify-content:flex-end;gap:8px;margin:0 0 8px;opacity:.94}
-.host-page .stage-overlay-controls button{padding:8px 12px;font-size:12px;white-space:nowrap}
-.host-page.stage-expanded .stage-overlay-controls{position:fixed;top:14px;right:14px;z-index:1100}
-.host-page.stage-expanded .stage-overlay-controls button{font-size:14px;padding:10px 15px}
-@media(max-width:760px){
- .host-page .stage-overlay-controls{top:7px;right:7px;gap:5px}
- .host-page .stage-overlay-controls button{font-size:10px;padding:6px 9px}
- .host-page.stage-expanded .stage-overlay-controls{top:9px;right:9px}
 }
