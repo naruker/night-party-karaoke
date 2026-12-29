@@ -14,3 +14,35 @@ if(d.current&&d.current.id!==previous&&ready){lastSongId=d.current.id;player.sto
 document.getElementById('queue').addEventListener('click',e=>{const remove=e.target.closest('[data-remove]');if(remove)control('remove',remove.dataset.remove);});
 async function refresh(){try{const r=await fetch(`/api/rooms/${PARTY_KEY}`,{cache:'no-store'});if(r.ok)render(await r.json());}catch(e){console.error(e);}}
 document.getElementById('nextBtn').onclick=()=>control('next');document.getElementById('pauseBtn').onclick=()=>{if(ready)player.pauseVideo();control('pause');};document.getElementById('playBtn').onclick=()=>{if(ready)player.playVideo();control('play');};document.getElementById('clearBtn').onclick=()=>control('clear');document.getElementById('closeBtn').onclick=()=>control(state&&state.closed?'open':'close');refresh();setInterval(refresh,1800);
+
+
+const hostAddBtn=document.getElementById('hostAddBtn');
+hostAddBtn?.addEventListener('click',async()=>{
+  const input=document.getElementById('hostSongUrl');
+  const feedback=document.getElementById('hostAddFeedback');
+  const url=input.value.trim();
+  if(!url){feedback.textContent='กรุณาวางลิงก์ YouTube ก่อนครับ';return;}
+  hostAddBtn.disabled=true;
+  hostAddBtn.textContent='กำลังเพิ่ม...';
+  feedback.textContent='';
+  try{
+    const response=await fetch('/api/rooms/'+PARTY_KEY+'/queue',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({url,by:'เจ้าภาพ'})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'เพิ่มเพลงไม่สำเร็จ');
+    input.value='';
+    feedback.textContent='🎉 เพิ่มเพลงเข้าคิวเรียบร้อยแล้ว';
+    await refresh();
+  }catch(error){
+    feedback.textContent=error.message||'เกิดข้อผิดพลาด กรุณาลองอีกครั้ง';
+  }finally{
+    hostAddBtn.disabled=false;
+    hostAddBtn.textContent='เพิ่มเพลง';
+  }
+});
+document.getElementById('hostSongUrl')?.addEventListener('keydown',event=>{
+  if(event.key==='Enter')hostAddBtn?.click();
+});
