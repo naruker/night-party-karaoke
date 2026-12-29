@@ -311,3 +311,14 @@ button:disabled{opacity:.55;cursor:wait}
  .guest-page .guest-queue .song small{font-size:9px}
  .guest-page .guest-panel>.queue-head h2{font-size:14px}
 }
+
+
+/* Host manual song submission */
+.host-add-song{margin:8px 0 10px;padding:10px;border:1px solid rgba(255,220,145,.35);border-radius:11px;background:rgba(255,248,226,.08)}
+.host-add-song label{display:block;margin-bottom:6px;color:#ffdf9a;font-size:12px;font-weight:700}
+.host-song-form{display:flex;gap:6px}
+.host-song-form input{min-width:0;flex:1;width:100%;padding:8px 9px;border:1px solid #d8b77b;border-radius:8px;background:#fffaf0;color:#44231d;font:12px 'Kanit',sans-serif}
+.host-song-form button{padding:7px 10px;font-size:12px;white-space:nowrap;border-radius:8px}
+.host-add-feedback{min-height:17px;margin-top:4px;color:#c8f2bd;font-size:11px}
+.host-add-feedback:empty{display:none}
+@media(max-width:760px){.host-add-song{margin:7px 0;padding:8px}.host-song-form input{font-size:12px}.host-song-form button{font-size:11px;padding:7px 9px}}
