@@ -11,9 +11,18 @@ function startCurrentSong(song){
   const overlay=document.getElementById('emptyStage');
   if(overlay)overlay.hidden=true;
   try{
-    player.loadVideoById({videoId,startSeconds:0});
-    player.playVideo();
+    // Explicitly stop the previous playback before loading the next video.
+    // Use the documented positional arguments for broad IFrame API compatibility.
+    player.pauseVideo();
+    player.stopVideo();
+    player.loadVideoById(videoId,0);
     lastSongId=songId;
+    // Start after the load command has been handed to the iframe.
+    setTimeout(()=>{
+      if(attempt===loadAttempt&&state?.current?.id===songId){
+        try{player.playVideo();}catch(error){console.error('Unable to start next song',error);}
+      }
+    },350);
     // Verify that the YouTube iframe actually switched to the requested video.
     setTimeout(()=>{
       if(attempt!==loadAttempt||state?.current?.id!==songId)return;
