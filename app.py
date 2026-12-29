@@ -6,6 +6,7 @@ from psycopg.types.json import Jsonb
 import psycopg
 import secrets, threading, time, os, logging, json
 import qrcode
+import re
 from io import BytesIO
 import base64
 
@@ -16,7 +17,9 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
 rooms = {}
+lyrics_store = {}
 lock = threading.RLock()
+app.config['MAX_CONTENT_LENGTH'] = 1024 * 1024
 
 def db_connect():
     return psycopg.connect(DATABASE_URL, connect_timeout=8)
@@ -35,6 +38,15 @@ def init_db():
                 playing BOOLEAN NOT NULL DEFAULT FALSE,
                 closed BOOLEAN NOT NULL DEFAULT FALSE,
                 updated DOUBLE PRECISION NOT NULL
+            )
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS karaoke_lyrics (
+                room_key TEXT NOT NULL,
+                video_id TEXT NOT NULL,
+                lrc_text TEXT NOT NULL,
+                updated DOUBLE PRECISION NOT NULL,
+                PRIMARY KEY (room_key, video_id)
             )
         """)
     app.logger.info("PostgreSQL persistence is ready.")
@@ -140,6 +152,61 @@ def room_state(key):
     room = get_room(key)
     if room is None: abort(404)
     return jsonify(snapshot(room))
+
+@app.get("/api/rooms/<key>/lyrics")
+def get_lyrics(key):
+    if get_room(key) is None: abort(404)
+    vid = (request.args.get("video_id") or "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+        return jsonify({"error": "รหัสเพลงไม่ถูกต้อง"}), 400
+    if DATABASE_URL:
+        with db_connect() as conn:
+            row = conn.execute(
+                "SELECT lrc_text FROM karaoke_lyrics WHERE room_key=%s AND video_id=%s",
+                (key, vid)
+            ).fetchone()
+        return jsonify({"video_id": vid, "lyrics": row[0] if row else None})
+    with lock:
+        return jsonify({"video_id": vid, "lyrics": lyrics_store.get((key, vid))})
+
+
+@app.post("/api/rooms/<key>/lyrics")
+def upload_lyrics(key):
+    if get_room(key) is None: abort(404)
+    vid = (request.form.get("video_id") or "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+        return jsonify({"error": "รหัสเพลงไม่ถูกต้อง"}), 400
+    uploaded = request.files.get("file")
+    if not uploaded or not uploaded.filename:
+        return jsonify({"error": "กรุณาเลือกไฟล์ .lrc"}), 400
+    if not uploaded.filename.lower().endswith(".lrc"):
+        return jsonify({"error": "รองรับเฉพาะไฟล์ .lrc"}), 400
+    raw = uploaded.stream.read(1024 * 1024 + 1)
+    if len(raw) > 1024 * 1024:
+        return jsonify({"error": "ไฟล์ใหญ่เกิน 1 MB"}), 413
+    try:
+        lrc_text = raw.decode("utf-8-sig").strip()
+    except UnicodeDecodeError:
+        return jsonify({"error": "ไฟล์ต้องบันทึกเป็น UTF-8"}), 400
+    timestamp_pattern = re.compile(r"\[(\d{1,2}):([0-5]\d)(?:[.:](\d{1,3}))?\]")
+    timed_lines = [line for line in lrc_text.splitlines() if timestamp_pattern.search(line)]
+    if not timed_lines:
+        return jsonify({"error": "ไม่พบเวลาในไฟล์ LRC กรุณาตรวจสอบรูปแบบไฟล์"}), 400
+    if len(lrc_text) > 500000:
+        return jsonify({"error": "เนื้อเพลงยาวเกินกำหนด"}), 400
+    if DATABASE_URL:
+        with db_connect() as conn:
+            conn.execute("""
+                INSERT INTO karaoke_lyrics (room_key, video_id, lrc_text, updated)
+                VALUES (%s, %s, %s, %s)
+                ON CONFLICT (room_key, video_id)
+                DO UPDATE SET lrc_text=EXCLUDED.lrc_text, updated=EXCLUDED.updated
+            """, (key, vid, lrc_text, time.time()))
+    else:
+        with lock:
+            lyrics_store[(key, vid)] = lrc_text
+    return jsonify({"ok": True, "video_id": vid, "message": "อัปโหลดเนื้อเพลงเรียบร้อยแล้ว"})
+
 
 @app.post("/api/rooms/<key>/queue")
 def add_song(key):
