@@ -8,7 +8,7 @@ function enableSpeech(){const status=document.getElementById('djAnnouncement');i
 
 function updateStageToggle(){const btn=document.getElementById('stageToggleBtn');if(!btn)return;const expanded=document.body.classList.contains('stage-expanded');btn.textContent=expanded?'ย่อจอ ⤢':'⛶ ขยายจอ';btn.setAttribute('aria-label',expanded?'ย่อจอ':'ขยายจอ');}
 document.getElementById('stageToggleBtn')?.addEventListener('click',()=>{const expanded=document.body.classList.contains('stage-expanded');if(expanded){document.body.classList.remove('stage-expanded');stageManualCompact=true;}else{document.body.classList.add('stage-expanded');stageManualCompact=false;}updateStageToggle();});
-function onYouTubeIframeAPIReady(){player=new YT.Player('player',{height:'100%',width:'100%',videoId:'',playerVars:{autoplay:1,controls:1,rel:0},events:{onReady:()=>{ready=true;if(state?.current&&state.current.videoId!==lastSongId){lastSongId=state.current.id;startCurrentSong(state.current);}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){if(!stageManualCompact)document.body.classList.add('stage-expanded');updateStageToggle();}if(e.data===YT.PlayerState.ENDED){showRandomScore(state?.current);document.body.classList.remove('stage-expanded');stageManualCompact=false;updateStageToggle();control('next');}}}});}
+function onYouTubeIframeAPIReady(){player=new YT.Player('player',{height:'100%',width:'100%',videoId:'',playerVars:{autoplay:1,controls:1,rel:0},events:{onReady:()=>{ready=true;if(state?.current&&state.current.videoId!==lastSongId){lastSongId=state.current.id;startCurrentSong(state.current);}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){if(!stageManualCompact)document.body.classList.add('stage-expanded');updateStageToggle();}if(e.data===YT.PlayerState.ENDED){if(!newYearSpecialTrack)showRandomScore(state?.current);newYearSpecialTrack=false;document.body.classList.remove('stage-expanded');stageManualCompact=false;updateStageToggle();control('next');}}}});}
 async function control(action,id){try{await fetch(`/api/rooms/${PARTY_KEY}/control`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id})});await refresh();}catch(e){console.error(e);}}
 function render(d){const previous=lastSongId;state=d;document.getElementById('roomTitle').innerHTML=`${esc(d.name)} <em>พร้อมลุย!</em>`;document.getElementById('count').textContent=d.queue.length+' เพลง';renderQueue(d);
 document.getElementById('nowPlaying').textContent=d.current?'🎤 กำลังเล่น: '+d.current.title:'ยังไม่มีเพลงที่กำลังเล่น';document.getElementById('emptyStage').style.display=d.current?'none':'flex';document.getElementById('roomStatus').textContent=d.closed?'● ปิดรับเพลงแล้ว':'● เปิดรับเพลง';document.getElementById('closeBtn').textContent=d.closed?'เปิดรับเพลง':'ปิดรับเพลง';
@@ -51,7 +51,7 @@ document.getElementById('hostSongUrl')?.addEventListener('keydown',event=>{
 
 
 // Shared party effects: receive guest cheers and messages without touching the song queue.
-let lastPartyEventId=0;
+let lastPartyEventId=0,newYearSpecialTrack=false;
 function showCheer(emoji){
   const layer=document.getElementById('partyFxLayer');if(!layer)return;
   const item=document.createElement('span');item.className='floating-cheer';item.textContent=emoji;
@@ -143,7 +143,7 @@ function updateNewYearCountdown(){
       overlay.classList.remove('visible','fireworks');
       if(ready&&player){
         document.getElementById('djAnnouncement').textContent='🎆 HAPPY NEW YEAR! กำลังเปิดเพลงฉลองปีใหม่';
-        player.loadVideoById('-ZoRz7bkd_Q');
+        newYearSpecialTrack=true;player.loadVideoById('-ZoRz7bkd_Q');
       }
     },6500);
   }
