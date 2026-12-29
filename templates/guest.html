@@ -20,6 +20,20 @@
     <button id="addBtn">➕ เพิ่มเพลงเข้าคิว</button>
   </div>
   <div id="feedback" class="feedback" aria-live="polite"></div>
+  <section class="guest-party-tools">
+    <h2>💖 ส่งกำลังใจให้คนบนเวที</h2>
+    <div class="cheer-buttons">
+      <button type="button" data-cheer="❤️">❤️</button>
+      <button type="button" data-cheer="👏">👏</button>
+      <button type="button" data-cheer="🔥">🔥</button>
+      <button type="button" data-cheer="🎉">🎉</button>
+    </div>
+    <div class="message-form">
+      <input id="partyMessage" maxlength="140" placeholder="เขียนคำอวยพรหรือข้อความแซว (ไม่เกิน 140 ตัวอักษร)">
+      <button id="sendPartyMessage" type="button">ส่งข้อความ</button>
+    </div>
+    <div id="partyFeedback" class="feedback" aria-live="polite"></div>
+  </section>
   <div class="queue-head"><h2>🎶 คิวเพลงของพวกเรา</h2><span id="count">0 เพลง</span></div>
   <ol id="queue" class="queue guest-queue"></ol>
   <a class="back-link" href="/">กลับหน้าหลัก</a>
@@ -27,5 +41,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='guest.js') }}?v=7"></script>
+<script src="{{ url_for('static',filename='guest.js') }}?v=8"></script>
 {% endblock %}
