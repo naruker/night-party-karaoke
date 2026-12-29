@@ -404,3 +404,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poster-yellow);
  .host-page .qr-wrap{grid-template-columns:auto 90px}
  .host-page .qr-wrap img{width:86px;height:86px}
 }
+
+/* Host stage size toggle: allow manual minimize/maximize while video is playing */
+.host-page .screen-card{position:relative}
+.host-page .stage-toggle{position:absolute;top:12px;right:12px;z-index:1105;padding:8px 13px;font-size:13px;border-radius:10px;white-space:nowrap}
+.host-page.stage-expanded .stage-toggle{position:fixed;top:14px;right:14px;background:rgba(25,12,30,.82);border:1px solid #ffe52e;color:#fff8dc;box-shadow:0 3px 12px #0008;text-shadow:none;opacity:.88}
+.host-page.stage-expanded .stage-toggle:hover{opacity:1}
+@media(max-width:760px){.host-page .stage-toggle{top:8px;right:8px;padding:6px 10px;font-size:11px}}
