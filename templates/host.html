@@ -18,6 +18,7 @@
   <section class="screen-card">
     <div class="screen-label"><span>🔴 LIVE STAGE</span><span class="stage-caption">NOW PLAYING</span></div>
     <div class="stage-wrap">
+      <button id="stageToggleBtn" class="stage-toggle" type="button" aria-label="ย่อหรือขยายจอ">⛶ ขยายจอ</button>
       <div id="player"></div>
       <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
     </div>
@@ -53,5 +54,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=10"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=11"></script>
 {% endblock %}
