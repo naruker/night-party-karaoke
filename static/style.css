@@ -411,3 +411,45 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poster-yellow);
 .host-page.stage-expanded .stage-toggle{position:fixed;top:14px;right:14px;background:rgba(25,12,30,.82);border:1px solid #ffe52e;color:#fff8dc;box-shadow:0 3px 12px #0008;text-shadow:none;opacity:.88}
 .host-page.stage-expanded .stage-toggle:hover{opacity:1}
 @media(max-width:760px){.host-page .stage-toggle{top:8px;right:8px;padding:6px 10px;font-size:11px}}
+
+
+/* Guest cheers and family message board */
+.guest-party-tools{margin:16px auto;padding:14px;border:2px dashed #e60083;border-radius:16px;background:linear-gradient(120deg,#fff1a9,#ffd8ed);max-width:720px;text-align:center}
+.guest-party-tools h2{margin:0 0 10px;color:#65105f;font-size:18px}
+.cheer-buttons{display:flex;justify-content:center;gap:10px;margin:8px 0 13px}
+.cheer-buttons button{min-width:58px;min-height:48px;font-size:25px;padding:5px 12px}
+.message-form{display:flex;gap:7px}
+.message-form input{min-width:0;flex:1;padding:10px;border:2px solid #d90076;border-radius:10px;background:#fff;color:#351044;font:inherit}
+.message-form button{white-space:nowrap;padding:8px 14px}
+@media(max-width:600px){.message-form{flex-direction:column}.message-form button{width:100%}.cheer-buttons{gap:7px}.cheer-buttons button{flex:1;min-width:0}}
+
+/* Host-only visual effects; all layers are click-through and never cover controls. */
+.host-page .stage-wrap{position:relative;overflow:hidden}
+.party-fx-layer{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+.floating-cheer{position:absolute;bottom:-55px;font-size:clamp(30px,5vw,64px);filter:drop-shadow(0 4px 8px #0008);animation:cheer-float 3.4s ease-out forwards}
+@keyframes cheer-float{0%{transform:translate3d(0,0,0) scale(.55) rotate(-12deg);opacity:0}12%{opacity:1}100%{transform:translate3d(var(--drift),-75vh,0) scale(1.35) rotate(18deg);opacity:0}}
+.party-message-layer{position:absolute;z-index:30;left:50%;top:12%;transform:translateX(-50%);width:min(88%,650px);pointer-events:none;text-align:center}
+.party-message-card{padding:14px 20px;border:3px solid #ffe52e;border-radius:18px;background:linear-gradient(135deg,rgba(79,12,91,.94),rgba(190,0,111,.94));color:#fff;text-shadow:1px 2px #4b0a43;box-shadow:0 8px 30px #0008;animation:message-pop .35s ease-out}
+.party-message-card strong{display:block;font-size:clamp(18px,3vw,30px);line-height:1.35}
+.party-message-card small{display:block;margin-top:6px;color:#fff1a8;font-size:14px}
+@keyframes message-pop{from{opacity:0;transform:scale(.8) translateY(15px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.countdown-overlay{display:none;position:absolute;z-index:50;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;pointer-events:none;color:#fff;background:radial-gradient(circle at 50% 45%,rgba(97,0,92,.86),rgba(20,0,48,.94));text-shadow:0 4px 14px #000;font-weight:900}
+.countdown-overlay.visible{display:flex}
+.countdown-kicker{font-size:clamp(14px,2.3vw,28px);letter-spacing:3px;color:#fff2a0}
+.countdown-number{font-size:clamp(76px,18vw,190px);line-height:1.05;color:#fff;letter-spacing:4px;text-shadow:0 0 22px #ff3ab2,0 0 45px #ffe52e}
+.countdown-caption{font-size:clamp(19px,3vw,36px);color:#fff4c5}
+.countdown-greeting{margin-top:14px;font-size:clamp(20px,4vw,44px);color:#ffec35}
+.countdown-overlay.fireworks:before,.countdown-overlay.fireworks:after{content:"🎆 ✨ 🎇 ✨ 🎆";position:absolute;left:0;right:0;top:12%;font-size:clamp(28px,7vw,72px);letter-spacing:12px;animation:firework-flash .55s ease-in-out infinite alternate}
+.countdown-overlay.fireworks:after{top:auto;bottom:12%;animation-delay:.25s}
+@keyframes firework-flash{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.08)}}
+.score-overlay{position:absolute;z-index:45;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);width:min(84%,520px);padding:18px;border:4px solid #ffe52e;border-radius:22px;background:linear-gradient(145deg,rgba(79,12,91,.96),rgba(205,0,112,.96));color:#fff;text-align:center;box-shadow:0 10px 40px #000a;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
+.score-overlay.visible{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.score-award{font-size:clamp(18px,3vw,28px);color:#fff2a0;font-weight:900}
+.score-number{font-size:clamp(56px,10vw,96px);font-weight:1000;line-height:1.1;color:#fff;text-shadow:0 0 20px #ffdd31}
+.score-singer{font-size:clamp(16px,2.5vw,24px);font-weight:800}
+.score-summary-btn{margin-top:8px}
+.score-summary{margin-top:8px;padding:12px;border:2px solid #ffe52e;border-radius:12px;background:rgba(35,5,54,.9);color:#fff}
+.score-summary[hidden]{display:none}
+.score-summary> b{display:block;color:#ffe52e;margin-bottom:8px}
+.score-row{padding:5px;border-bottom:1px dashed #ffffff55;font-size:13px}
+@media(max-width:760px){.party-message-layer{top:9%;width:94%}.party-message-card{padding:10px}.countdown-kicker{letter-spacing:1px}.score-overlay{width:90%;padding:12px}}
