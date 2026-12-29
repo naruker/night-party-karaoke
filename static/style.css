@@ -311,17 +311,3 @@ button:disabled{opacity:.55;cursor:wait}
  .guest-page .guest-queue .song small{font-size:9px}
  .guest-page .guest-panel>.queue-head h2{font-size:14px}
 }
-
-
-/* Desktop-only manual stage expansion controls */
-.desktop-expand-btn{display:inline-flex;align-items:center;gap:6px}
-.stage-exit-btn{position:fixed;z-index:1100;top:18px;right:20px;padding:10px 16px;background:rgba(255,245,220,.94);color:#54251f;border:1px solid #f3d28b;box-shadow:0 3px 14px #0008;font-size:14px}
-.host-page.stage-expanded .stage-exit-btn{display:inline-flex}
-@media(max-width:760px){.desktop-expand-btn,.stage-exit-btn{display:none!important}}
-
-.host-page .stage-wrap{position:relative}
-.player-help{position:absolute;z-index:15;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:rgba(5,5,9,.88);color:#fff;border:2px solid #e7bd70;border-radius:12px}
-.player-help[hidden]{display:none!important}
-.player-help b{font-size:clamp(14px,2vw,22px);line-height:1.5}
-.player-help button{background:linear-gradient(135deg,#e5b957,#bb792b);color:#24160c;padding:12px 20px}
-.host-page.stage-expanded .player-help{border-radius:0}
