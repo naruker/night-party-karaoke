@@ -16,6 +16,7 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
 rooms = {}
+party_events = {}
 lock = threading.RLock()
 
 def db_connect():
@@ -37,6 +38,16 @@ def init_db():
                 updated DOUBLE PRECISION NOT NULL
             )
         """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS party_events (
+                id BIGSERIAL PRIMARY KEY,
+                room_key TEXT NOT NULL,
+                event_type TEXT NOT NULL,
+                payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+                created DOUBLE PRECISION NOT NULL
+            )
+        """)
+        conn.execute("CREATE INDEX IF NOT EXISTS party_events_room_id_idx ON party_events (room_key, id)")
     app.logger.info("PostgreSQL persistence is ready.")
 
 def video_id(value):
@@ -181,6 +192,71 @@ def control(key):
     status, payload = result
     if status == "invalid": return jsonify({"error":"คำสั่งไม่ถูกต้อง"}), 400
     return jsonify(payload)
+
+@app.post("/api/rooms/<key>/party-events")
+def add_party_event(key):
+    if get_room(key) is None: abort(404)
+    data = request.get_json(silent=True) or {}
+    event_type = (data.get("type") or "").strip()
+    if event_type not in {"cheer", "message", "score"}:
+        return jsonify({"error": "ประเภทกิจกรรมไม่ถูกต้อง"}), 400
+    payload = {}
+    if event_type == "cheer":
+        emoji = data.get("emoji")
+        if emoji not in ("❤️", "👏", "🔥", "🎉"):
+            return jsonify({"error": "ปุ่มเชียร์ไม่ถูกต้อง"}), 400
+        payload = {"emoji": emoji, "by": str(data.get("by") or "แขก").strip()[:24]}
+    elif event_type == "message":
+        message = str(data.get("message") or "").strip()
+        by = str(data.get("by") or "แขก").strip()[:24]
+        if not message or len(message) > 140:
+            return jsonify({"error": "ข้อความต้องมี 1–140 ตัวอักษร"}), 400
+        payload = {"message": message, "by": by}
+    else:
+        try:
+            score = max(1, min(100, int(data.get("score") or 0)))
+        except (TypeError, ValueError):
+            score = 0
+        payload = {"by": str(data.get("by") or "นักร้อง").strip()[:24],
+                   "song": str(data.get("song") or "")[:100], "score": score,
+                   "award": str(data.get("award") or "ดาวเด่นประจำเวที")[:50]}
+    now = time.time()
+    if DATABASE_URL:
+        with db_connect() as conn:
+            row = conn.execute(
+                "INSERT INTO party_events (room_key, event_type, payload, created) VALUES (%s, %s, %s, %s) RETURNING id",
+                (key, event_type, Jsonb(payload), now)
+            ).fetchone()
+            event_id = row[0]
+            conn.execute("DELETE FROM party_events WHERE room_key=%s AND created < %s", (key, now - 86400))
+    else:
+        with lock:
+            items = party_events.setdefault(key, [])
+            event_id = (items[-1]["id"] + 1) if items else 1
+            items.append({"id": event_id, "type": event_type, "payload": payload, "created": now})
+            party_events[key] = items[-250:]
+    return jsonify({"ok": True, "id": event_id})
+
+
+@app.get("/api/rooms/<key>/party-events")
+def get_party_events(key):
+    if get_room(key) is None: abort(404)
+    try:
+        after = max(0, int(request.args.get("after", "0")))
+    except ValueError:
+        after = 0
+    if DATABASE_URL:
+        with db_connect() as conn:
+            rows = conn.execute(
+                "SELECT id, event_type, payload, created FROM party_events WHERE room_key=%s AND id>%s ORDER BY id ASC LIMIT 100",
+                (key, after)
+            ).fetchall()
+        items = [{"id": row[0], "type": row[1], "payload": row[2], "created": row[3]} for row in rows]
+    else:
+        with lock:
+            items = [item for item in party_events.get(key, []) if item["id"] > after][:100]
+    return jsonify({"events": items})
+
 
 @app.get("/health")
 def health():
