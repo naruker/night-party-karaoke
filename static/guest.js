@@ -9,3 +9,30 @@ async function refresh(){try{const r=await fetch('/api/rooms/'+PARTY_KEY,{cache:
 document.getElementById('enableVideoBtn').onclick=()=>{if(!guestPlayerReady||!guestLatestState?.current)return;guestUserEnabled=true;guestCurrentId=guestLatestState.current.videoId;guestPlaying=!!guestLatestState.playing;document.getElementById('guestVideoEmpty').style.display='none';if(guestLatestState.playing){guestPlayer.loadVideoById(guestLatestState.current.videoId);document.getElementById('guestPlayStatus').textContent='กำลังเล่นเพลงเดียวกับจอหลัก';}else{guestPlayer.cueVideoById(guestLatestState.current.videoId);document.getElementById('guestPlayStatus').textContent='รอเจ้าภาพเริ่มเพลง';}document.getElementById('enableVideoBtn').textContent='✓ เปิดการเล่นวิดีโอแล้ว';};
 document.getElementById('addBtn').onclick=async()=>{const url=document.getElementById('songUrl').value.trim(),f=document.getElementById('feedback');if(!url){f.textContent='กรุณาวางลิงก์ YouTube ก่อนนะ';return;}const b=document.getElementById('addBtn');b.disabled=true;b.textContent='กำลังเพิ่มเพลง...';try{const r=await fetch('/api/rooms/'+PARTY_KEY+'/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,by:document.getElementById('nickname').value})}),d=await r.json();if(!r.ok)throw new Error(d.error||'เพิ่มเพลงไม่สำเร็จ');f.textContent='🎉 เพิ่มเพลงเข้าคิวเรียบร้อยแล้ว!';document.getElementById('songUrl').value='';await refresh();}catch(e){f.textContent=e.message;}finally{b.disabled=false;b.textContent='➕ เพิ่มเพลงเข้าคิว';}};
 refresh();setInterval(refresh,1800);
+
+
+// Guest party interactions: cheers and messages are sent directly to the host screen.
+let lastPartySend=0;
+async function sendPartyEvent(payload){
+  const now=Date.now();
+  if(now-lastPartySend<650)return;
+  lastPartySend=now;
+  const feedback=document.getElementById('partyFeedback');
+  try{
+    const response=await fetch('/api/rooms/'+PARTY_KEY+'/party-events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'ส่งไม่สำเร็จ');
+    if(feedback)feedback.textContent=payload.type==='message'?'ส่งข้อความแล้ว 🎉':'ส่งกำลังใจแล้ว ❤️';
+  }catch(error){if(feedback)feedback.textContent=error.message||'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง';}
+}
+document.querySelectorAll('[data-cheer]').forEach(button=>{
+  button.addEventListener('click',()=>sendPartyEvent({type:'cheer',emoji:button.dataset.cheer,by:document.getElementById('nickname')?.value||'แขก'}));
+});
+document.getElementById('sendPartyMessage')?.addEventListener('click',async()=>{
+  const input=document.getElementById('partyMessage');
+  const message=input.value.trim();
+  if(!message){document.getElementById('partyFeedback').textContent='พิมพ์ข้อความก่อนส่งนะครับ';return;}
+  await sendPartyEvent({type:'message',message,by:document.getElementById('nickname')?.value||'แขก'});
+  input.value='';
+});
+document.getElementById('partyMessage')?.addEventListener('keydown',event=>{if(event.key==='Enter')document.getElementById('sendPartyMessage')?.click();});
