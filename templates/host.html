@@ -19,7 +19,6 @@
     <div class="screen-label"><span>🔴 LIVE STAGE</span><span class="stage-caption">NOW PLAYING</span></div>
     <div class="stage-wrap">
       <div id="player"></div>
-      <div id="playerHelp" class="player-help" hidden><b data-message>วิดีโอยังไม่เริ่มเล่น</b><button id="retryPlayBtn" type="button">▶ แตะเพื่อเริ่มเล่นเพลง</button></div>
       <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
     </div>
     <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
@@ -28,13 +27,11 @@
       <div id="djAnnouncement" class="dj-announcement" aria-live="polite">🎙️ ดีเจพร้อมประกาศชื่อเพลงและผู้ขอเพลง</div>
     </div>
     <div class="controls">
-      <button class="secondary desktop-expand-btn" id="expandStageBtn" type="button">⛶ ขยายจอ</button>
       <button id="nextBtn">⏭ เพลงถัดไป</button>
       <button class="secondary" id="pauseBtn">⏸ พักเพลง</button>
       <button class="secondary" id="playBtn">▶ เล่นต่อ</button>
     </div>
   </section>
-  <button class="stage-exit-btn" id="exitStageBtn" type="button" hidden>⤢ ย่อจอกลับ</button>
   <aside class="side-card">
     <div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div>
     <ol id="queue" class="queue"></ol>
@@ -48,5 +45,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=12"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=9"></script>
 {% endblock %}
