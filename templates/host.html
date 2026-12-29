@@ -20,6 +20,15 @@
     <div class="stage-wrap">
       <button id="stageToggleBtn" class="stage-toggle" type="button" aria-label="ย่อหรือขยายจอ">⛶ ขยายจอ</button>
       <div id="player"></div>
+      <div id="partyFxLayer" class="party-fx-layer" aria-hidden="true"></div>
+      <div id="partyMessageLayer" class="party-message-layer" aria-live="polite"></div>
+      <div id="countdownOverlay" class="countdown-overlay" aria-live="polite">
+        <div class="countdown-kicker">🎪 NIGHT PARTY · THAI NEW YEAR</div>
+        <div id="countdownNumber" class="countdown-number">00:00</div>
+        <div id="countdownCaption" class="countdown-caption">เตรียมนับถอยหลังสู่ปีใหม่!</div>
+        <div id="countdownGreeting" class="countdown-greeting">HAPPY NEW YEAR ✨</div>
+      </div>
+      <div id="scoreOverlay" class="score-overlay" aria-live="polite"></div>
       <div id="emptyStage" class="empty-stage">🎤<b>เวทีนี้รอเสียงของคุณอยู่!</b><small>กด “เพลงถัดไป” เพื่อเริ่มความสนุก</small></div>
     </div>
     <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
@@ -54,5 +63,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=11"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=12"></script>
 {% endblock %}
