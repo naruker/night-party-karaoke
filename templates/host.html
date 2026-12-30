@@ -40,10 +40,19 @@
       <button class="secondary" id="playBtn">▶ เล่นต่อ</button>
     </div>
   </section>
-  <aside class="side-card">
-    <div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div>
+  <aside class="side-card host-queue-card">
+    <div class="queue-head"><h2>🎵 คิวเพลงที่รอเล่น</h2><span id="count">0 เพลง</span></div>
+    <ol id="queue" class="queue"></ol>
+    <div class="admin-actions">
+      <button class="secondary" id="clearBtn">ล้างคิว</button>
+      <button class="secondary" id="closeBtn">ปิดรับเพลง</button>
+    </div>
+    <div id="roomStatus" class="status">● เปิดรับเพลง</div>
+  </aside>
+  <aside class="side-card host-input-card">
+    <div class="queue-head"><h2>➕ เพิ่มเพลงเข้าคิว</h2></div>
     <div class="host-add-song">
-      <label for="hostSongUrl">➕ เพิ่มเพลงโดยเจ้าภาพ</label>
+      <label for="hostSongUrl">วางลิงก์ YouTube</label>
       <div class="host-song-form">
         <input id="hostSongUrl" type="url" placeholder="วางลิงก์ YouTube ที่นี่" autocomplete="off">
         <button id="hostAddBtn" type="button">เพิ่มเพลง</button>
@@ -58,16 +67,10 @@
       <div id="hostArtistSearchStatus" class="host-search-status" aria-live="polite">พิมพ์ชื่อศิลปิน แล้วระบบจะค้นหาเพลงคาราโอเกะให้</div>
       <div id="hostArtistSearchResults" class="host-search-results"></div>
     </div>
-    <ol id="queue" class="queue"></ol>
-    <div class="admin-actions">
-      <button class="secondary" id="clearBtn">ล้างคิว</button>
-      <button class="secondary" id="closeBtn">ปิดรับเพลง</button>
-    </div>
-    <div id="roomStatus" class="status">● เปิดรับเพลง</div>
   </aside>
 </div>
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=17"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=18"></script>
 {% endblock %}
