@@ -615,3 +615,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poster-yellow);
  .host-search-popup-results .host-search-info b{font-size:12px;}
  .host-search-popup-results .host-search-add{font-size:11px;padding:7px 9px;}
 }
+
+
+/* Search inputs inside the floating results window. */
+.host-search-popup-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;padding:12px;border:1px solid rgba(255,229,46,.4);border-radius:12px;background:rgba(255,255,255,.07);}
+.host-search-popup-tools label{color:#fff2a0;font-size:12px;font-weight:700;}
+.host-search-popup-tools input{width:100%;min-width:0;font-size:14px;padding:10px 12px;}
+.host-search-popup-tools input:focus{outline:3px solid rgba(255,229,46,.35);}
+@media(max-width:680px){.host-search-popup-tools{grid-template-columns:1fr;gap:6px;}.host-search-popup-tools input{font-size:13px;}}
