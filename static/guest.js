@@ -52,7 +52,7 @@ function openGuestSearchPopup(){guestSearchPopup.classList.add('open');guestSear
 function closeGuestSearchPopup(){guestSearchPopup.classList.remove('open');guestSearchPopup.setAttribute('aria-hidden','true');}
 document.querySelectorAll('[data-guest-search-close]').forEach(el=>el.addEventListener('click',closeGuestSearchPopup));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&guestSearchPopup.classList.contains('open'))closeGuestSearchPopup();});
-function guestMeaningfulLength(value){return String(value||'').replace(/^karaoke\\s*/i,'').trim().length;}
+function guestMeaningfulLength(value){return String(value||'').replace(/^karaoke\s*/i,'').trim().length;}
 function guestSearchMessage(message){if(guestSearchStatus)guestSearchStatus.textContent=message;if(guestSearchHint)guestSearchHint.textContent=message;}
 function renderGuestSearchResults(items){
   if(!items.length){guestSearchResults.innerHTML='<div class="guest-search-empty">ไม่พบเพลงที่ตรงกับคำค้นหา ลองพิมพ์ชื่อใหม่ได้เลย</div>';return;}
@@ -73,7 +73,7 @@ async function runGuestYouTubeSearch(rawQuery){
   }catch(error){if(seq===guestSearchSequence)guestSearchMessage(error.message||'ค้นหาไม่สำเร็จ กรุณาลองอีกครั้ง');}
 }
 async function runGuestArtistSearch(rawName){
-  const name=String(rawName||'').trim().replace(/\\s+/g,' ');
+  const name=String(rawName||'').trim().replace(/\s+/g,' ');
   if(name.length<4){guestSearchMessage('พิมพ์ชื่อศิลปินอย่างน้อย 4 ตัวอักษร');guestSearchResults.innerHTML='';return;}
   guestPopupArtistSearch.value=name;guestSearchPopup.classList.add('open');
   await runGuestYouTubeSearch(name+' karaoke');
