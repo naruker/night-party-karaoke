@@ -510,3 +510,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poster-yellow);
  .host-page .song b{font-size:15px}
  .host-page .queue{max-height:38vh}
 }
+
+
+/* Host screen sizing: compact 16:9 stage; expand only when playback starts. */
+.host-page .stage-wrap{flex:0 0 auto;width:100%;aspect-ratio:16/9;height:auto;min-height:0;max-height:calc(100vh - 285px);}
+.host-page #player{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;}
+.host-page .empty-stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;}
+.host-page.stage-expanded .stage-wrap{flex:1 1 auto;width:100%;height:100%;max-height:none;aspect-ratio:auto;}
+.host-page .dj-tools{display:none!important;}
+.host-page .score-summary-btn,.host-page .score-summary{display:none!important;}
+@media(max-width:900px){.host-page .stage-wrap{max-height:none;}}
