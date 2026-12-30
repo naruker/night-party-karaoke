@@ -160,7 +160,7 @@ function clearHostSearchResults(){if(hostSearchResults)hostSearchResults.replace
 function renderHostSearchResults(items, resultsEl=hostSearchResults, statusEl=hostSearchStatus){
   resultsEl.replaceChildren();
   if(!items.length){statusEl.textContent='ไม่พบเพลงที่ตรงกับคำค้น ลองพิมพ์ชื่อเพลงหรือศิลปินใหม่ครับ';return;}
-  hostSearchStatus.textContent='พบ '+items.length+' เพลง — กดเพิ่มเข้าคิวได้เลย';
+  statusEl.textContent='พบ '+items.length+' เพลง — กดเพิ่มเข้าคิวได้เลย';
   items.forEach(item=>{
     const card=document.createElement('div');card.className='host-search-result';
     const img=document.createElement('img');img.className='host-search-thumb';img.alt='ภาพปกเพลง';img.loading='lazy';img.src=item.thumbnail||'';
@@ -180,7 +180,7 @@ function renderHostSearchResults(items, resultsEl=hostSearchResults, statusEl=ho
         add.textContent='✓ เพิ่มแล้ว';add.classList.add('added');
         hostSearchStatus.textContent='🎉 เพิ่ม "'+item.title+'" เข้าคิวเรียบร้อยแล้ว';
         await refresh();
-      }catch(error){add.disabled=false;add.textContent='ลองอีกครั้ง';hostSearchStatus.textContent=error.message||'เพิ่มเพลงไม่สำเร็จ';}
+      }catch(error){add.disabled=false;add.textContent='ลองอีกครั้ง';statusEl.textContent=error.message||'เพิ่มเพลงไม่สำเร็จ';}
     });
     info.append(title,channel);card.append(img,info,add);resultsEl.appendChild(card);
   });
