@@ -76,12 +76,18 @@
       <div><h2 id="hostSearchPopupTitle">🎵 ผลการค้นหาเพลง</h2><p>เลือกเพลงที่ต้องการ แล้วกดเพิ่มเข้าคิวได้ทันที</p></div>
       <button type="button" class="host-search-popup-close" data-search-popup-close aria-label="ปิดหน้าต่าง">✕</button>
     </div>
-    <div id="hostSearchPopupStatus" class="host-search-popup-status" aria-live="polite"></div>
+    <div class="host-search-popup-tools">
+      <label for="hostPopupSongSearch">🔎 ค้นหาเพลงหรือศิลปิน</label>
+      <input id="hostPopupSongSearch" class="host-song-search" type="search" value="karaoke " placeholder="พิมพ์ชื่อเพลงหรือศิลปิน..." autocomplete="off">
+      <label for="hostPopupArtistSearch">🎤 ค้นหาจากชื่อศิลปิน</label>
+      <input id="hostPopupArtistSearch" class="host-song-search" type="search" placeholder="พิมพ์ชื่อศิลปิน เช่น BIG ASS" autocomplete="off">
+    </div>
+    <div id="hostSearchPopupStatus" class="host-search-popup-status" aria-live="polite">พิมพ์คำค้นเพื่อค้นหาเพลงเพิ่มเติมได้ทันที</div>
     <div id="hostSearchPopupResults" class="host-search-popup-results"></div>
   </section>
 </div>
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=19"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=20"></script>
 {% endblock %}
