@@ -54,7 +54,7 @@
       </div>
       <div id="hostAddFeedback" class="host-add-feedback" aria-live="polite"></div>
       <div class="host-search-divider">หรือค้นหาเพลงจาก YouTube</div>
-      <input id="hostSongSearch" class="host-song-search" type="search" placeholder="พิมพ์ชื่อเพลงหรือศิลปิน..." autocomplete="off">
+      <input id="hostSongSearch" class="host-song-search" type="search" value="karaoke " placeholder="karaoke + ชื่อเพลงหรือศิลปิน..." autocomplete="off">
       <div id="hostSearchStatus" class="host-search-status" aria-live="polite">พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา</div>
       <div id="hostSearchResults" class="host-search-results"></div>
     </div>
@@ -69,5 +69,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=13"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=14"></script>
 {% endblock %}
