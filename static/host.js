@@ -149,7 +149,14 @@ const hostSearchResults=document.getElementById('hostSearchResults');
 const hostSearchPopup=document.getElementById('hostSearchPopup');
 const hostSearchPopupStatus=document.getElementById('hostSearchPopupStatus');
 const hostSearchPopupResults=document.getElementById('hostSearchPopupResults');
-function openHostSearchPopup(){if(!hostSearchPopup)return;hostSearchPopup.classList.add('open');hostSearchPopup.setAttribute('aria-hidden','false');}
+const hostPopupSongSearch=document.getElementById('hostPopupSongSearch');
+const hostPopupArtistSearch=document.getElementById('hostPopupArtistSearch');
+function openHostSearchPopup(){
+  if(!hostSearchPopup)return;
+  if(hostPopupSongSearch&&hostSongSearch&&hostSongSearch.value.trim().length>=2&&!hostPopupSongSearch.value.trim())hostPopupSongSearch.value=hostSongSearch.value;
+  if(hostPopupArtistSearch&&hostArtistSearch&&hostArtistSearch.value.trim().length>=2&&!hostPopupArtistSearch.value.trim())hostPopupArtistSearch.value=hostArtistSearch.value;
+  hostSearchPopup.classList.add('open');hostSearchPopup.setAttribute('aria-hidden','false');
+}
 function closeHostSearchPopup(){if(!hostSearchPopup)return;hostSearchPopup.classList.remove('open');hostSearchPopup.setAttribute('aria-hidden','true');}
 hostSearchPopup?.querySelectorAll('[data-search-popup-close]').forEach(button=>button.addEventListener('click',closeHostSearchPopup));
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeHostSearchPopup();});
@@ -186,7 +193,7 @@ function renderHostSearchResults(items, resultsEl=hostSearchPopupResults, status
 }
 async function searchHostYouTube(query){
   const requestId=++hostSearchRequest;
-  hostSearchStatus.textContent='กำลังค้นหาเพลง...';
+  hostSearchStatus.textContent='กำลังค้นหาเพลง...';hostSearchPopupStatus.textContent='กำลังค้นหาเพลง...';
   try{
     const response=await fetch('/api/youtube/search?q='+encodeURIComponent(query),{cache:'no-store'});
     const data=await response.json();
@@ -220,7 +227,7 @@ const hostArtistSearchResults=document.getElementById('hostArtistSearchResults')
 let hostArtistSearchTimer=null,hostArtistSearchRequest=0,lastHostArtistQuery='';
 async function searchHostArtist(query){
   const requestId=++hostArtistSearchRequest;
-  hostArtistSearchStatus.textContent='กำลังค้นหาเพลงคาราโอเกะของศิลปิน...';
+  hostArtistSearchStatus.textContent='กำลังค้นหาเพลงคาราโอเกะของศิลปิน...';hostSearchPopupStatus.textContent='กำลังค้นหาเพลงคาราโอเกะของศิลปิน...';
   try{
     const searchTerm=query+' karaoke';
     const response=await fetch('/api/youtube/search?q='+encodeURIComponent(searchTerm),{cache:'no-store'});
@@ -250,4 +257,30 @@ hostArtistSearch?.addEventListener('keydown',event=>{
     const artist=hostArtistSearch.value.trim().replace(/\s+/g,' ');
     if(artist.length>=2){lastHostArtistQuery=artist.toLocaleLowerCase();searchHostArtist(artist);}
   }
+});
+
+
+// Keep both search fields available inside the floating results popup.
+let popupSongTimer=null,popupArtistTimer=null,popupSongLast='',popupArtistLast='';
+hostPopupSongSearch?.addEventListener('input',()=>{
+  const query=hostPopupSongSearch.value.trim();
+  window.clearTimeout(popupSongTimer);hostSearchRequest++;
+  if(query.length<2){hostSearchPopupStatus.textContent='พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา';hostSearchPopupResults.replaceChildren();popupSongLast='';return;}
+  if(query===popupSongLast)return;
+  hostSearchPopupStatus.textContent='กำลังรอคำค้น...';
+  popupSongTimer=window.setTimeout(()=>{popupSongLast=query;lastHostSearchQuery=query;searchHostYouTube(query);},700);
+});
+hostPopupSongSearch?.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(popupSongTimer);const query=hostPopupSongSearch.value.trim();if(query.length>=2){popupSongLast=query;lastHostSearchQuery=query;searchHostYouTube(query);}}
+});
+hostPopupArtistSearch?.addEventListener('input',()=>{
+  const artist=hostPopupArtistSearch.value.trim().replace(/\\s+/g,' ');
+  window.clearTimeout(popupArtistTimer);hostArtistSearchRequest++;
+  if(artist.length<2){hostSearchPopupStatus.textContent='พิมพ์ชื่อศิลปินอย่างน้อย 2 ตัวอักษร';hostSearchPopupResults.replaceChildren();popupArtistLast='';return;}
+  if(artist.toLocaleLowerCase()===popupArtistLast)return;
+  hostSearchPopupStatus.textContent='กำลังรอคำค้น...';
+  popupArtistTimer=window.setTimeout(()=>{popupArtistLast=artist.toLocaleLowerCase();lastHostArtistQuery=popupArtistLast;searchHostArtist(artist);},800);
+});
+hostPopupArtistSearch?.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(popupArtistTimer);const artist=hostPopupArtistSearch.value.trim().replace(/\\s+/g,' ');if(artist.length>=2){popupArtistLast=artist.toLocaleLowerCase();lastHostArtistQuery=popupArtistLast;searchHostArtist(artist);}}
 });
