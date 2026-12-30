@@ -178,7 +178,7 @@ function renderHostSearchResults(items, resultsEl=hostSearchResults, statusEl=ho
         const data=await response.json();
         if(!response.ok)throw new Error(data.error||'เพิ่มเพลงไม่สำเร็จ');
         add.textContent='✓ เพิ่มแล้ว';add.classList.add('added');
-        hostSearchStatus.textContent='🎉 เพิ่ม "'+item.title+'" เข้าคิวเรียบร้อยแล้ว';
+        statusEl.textContent='🎉 เพิ่ม "'+item.title+'" เข้าคิวเรียบร้อยแล้ว';
         await refresh();
       }catch(error){add.disabled=false;add.textContent='ลองอีกครั้ง';statusEl.textContent=error.message||'เพิ่มเพลงไม่สำเร็จ';}
     });
