@@ -146,10 +146,18 @@ updateNewYearCountdown();setInterval(updateNewYearCountdown,250);
 const hostSongSearch=document.getElementById('hostSongSearch');
 const hostSearchStatus=document.getElementById('hostSearchStatus');
 const hostSearchResults=document.getElementById('hostSearchResults');
+const hostSearchPopup=document.getElementById('hostSearchPopup');
+const hostSearchPopupStatus=document.getElementById('hostSearchPopupStatus');
+const hostSearchPopupResults=document.getElementById('hostSearchPopupResults');
+function openHostSearchPopup(){if(!hostSearchPopup)return;hostSearchPopup.classList.add('open');hostSearchPopup.setAttribute('aria-hidden','false');}
+function closeHostSearchPopup(){if(!hostSearchPopup)return;hostSearchPopup.classList.remove('open');hostSearchPopup.setAttribute('aria-hidden','true');}
+hostSearchPopup?.querySelectorAll('[data-search-popup-close]').forEach(button=>button.addEventListener('click',closeHostSearchPopup));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeHostSearchPopup();});
 let hostSearchTimer=null,hostSearchRequest=0,lastHostSearchQuery='';
 function clearHostSearchResults(){if(hostSearchResults)hostSearchResults.replaceChildren();}
-function renderHostSearchResults(items, resultsEl=hostSearchResults, statusEl=hostSearchStatus){
+function renderHostSearchResults(items, resultsEl=hostSearchPopupResults, statusEl=hostSearchPopupStatus){
   resultsEl.replaceChildren();
+  openHostSearchPopup();
   if(!items.length){statusEl.textContent='ไม่พบเพลงที่ตรงกับคำค้น ลองพิมพ์ชื่อเพลงหรือศิลปินใหม่ครับ';return;}
   statusEl.textContent='พบ '+items.length+' เพลง — กดเพิ่มเข้าคิวได้เลย';
   items.forEach(item=>{
@@ -188,6 +196,7 @@ async function searchHostYouTube(query){
   }catch(error){
     if(requestId!==hostSearchRequest)return;
     clearHostSearchResults();hostSearchStatus.textContent=error.message||'ค้นหาไม่สำเร็จ กรุณาลองใหม่';
+    hostSearchPopupStatus.textContent=hostSearchStatus.textContent;hostSearchPopupResults.replaceChildren();openHostSearchPopup();
   }
 }
 hostSongSearch?.addEventListener('input',()=>{
@@ -223,6 +232,7 @@ async function searchHostArtist(query){
     if(requestId!==hostArtistSearchRequest)return;
     hostArtistSearchResults.replaceChildren();
     hostArtistSearchStatus.textContent=error.message||'ค้นหาไม่สำเร็จ กรุณาลองใหม่';
+    hostSearchPopupResults.replaceChildren();hostSearchPopupStatus.textContent=hostArtistSearchStatus.textContent;openHostSearchPopup();
   }
 }
 hostArtistSearch?.addEventListener('input',()=>{
