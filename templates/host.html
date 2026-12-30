@@ -33,16 +33,12 @@
     </div>
     <div class="now-playing" id="nowPlaying">ยังไม่มีเพลงที่กำลังเล่น</div>
     <div class="dj-tools">
-      <button id="voiceEnableBtn" class="secondary" type="button" onclick="enableSpeech()">🔊 เปิดใช้งานเสียงประกาศ</button>
-      <div id="djAnnouncement" class="dj-announcement" aria-live="polite">🎙️ ดีเจพร้อมประกาศชื่อเพลงและผู้ขอเพลง</div>
     </div>
     <div class="controls">
       <button id="nextBtn">⏭ เพลงถัดไป</button>
       <button class="secondary" id="pauseBtn">⏸ พักเพลง</button>
       <button class="secondary" id="playBtn">▶ เล่นต่อ</button>
     </div>
-    <button id="scoreSummaryBtn" class="secondary score-summary-btn" type="button">🏆 สรุปคะแนนปาร์ตี้</button>
-    <div id="scoreSummary" class="score-summary" hidden></div>
   </section>
   <aside class="side-card">
     <div class="queue-head"><h2>🎵 คิวเพลง</h2><span id="count">0 เพลง</span></div>
@@ -73,5 +69,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=15"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=16"></script>
 {% endblock %}
