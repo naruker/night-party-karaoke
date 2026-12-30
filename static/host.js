@@ -227,7 +227,7 @@ async function searchHostArtist(query){
     const data=await response.json();
     if(requestId!==hostArtistSearchRequest)return;
     if(!response.ok)throw new Error(data.error||'ค้นหาไม่สำเร็จ');
-    renderHostSearchResults(data.items||[],hostArtistSearchResults,hostArtistSearchStatus);
+    renderHostSearchResults(data.items||[]);
   }catch(error){
     if(requestId!==hostArtistSearchRequest)return;
     hostArtistSearchResults.replaceChildren();
