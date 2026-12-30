@@ -203,7 +203,7 @@ hostSongSearch?.addEventListener('input',()=>{
   const query=hostSongSearch.value.trim();
   window.clearTimeout(hostSearchTimer);hostSearchRequest++;
   clearHostSearchResults();
-  if(query.length<2){hostSearchStatus.textContent='พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา';lastHostSearchQuery='';return;}
+  if(query.length<2){hostSearchStatus.textContent='เติมชื่อเพลงหรือศิลปินต่อท้ายคำว่า karaoke';lastHostSearchQuery='';return;}
   if(query===lastHostSearchQuery)return;
   hostSearchStatus.textContent='กำลังรอคำค้น...';
   hostSearchTimer=window.setTimeout(()=>{lastHostSearchQuery=query;searchHostYouTube(query);},850);
