@@ -531,3 +531,61 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poster-yellow);
 .host-page .host-queue-card .queue-head,.host-page .host-input-card .queue-head{flex:none;}
 @media(max-width:1100px){.host-page .host-layout{grid-template-columns:minmax(0,1.2fr) minmax(210px,.8fr);}.host-page .host-input-card{grid-column:1/-1;max-height:42vh;}.host-page .host-input-card .host-add-song{overflow-y:auto;}}
 @media(max-width:760px){.host-page .host-layout{grid-template-columns:minmax(0,1fr);}.host-page .host-input-card{grid-column:auto;max-height:48vh;}.host-page .host-queue-card{max-height:42vh;}.host-page .host-queue-card .queue{max-height:none;}}
+
+
+/* Host priority layout: largest stage, clear queue titles, compact song entry. */
+.host-page .host-layout{
+  grid-template-columns:minmax(0,2.05fr) minmax(270px,.95fr) minmax(220px,.62fr);
+  gap:12px;
+}
+.host-page .screen-card{min-width:0;}
+.host-page .host-queue-card{min-width:0;padding:12px;}
+.host-page .host-queue-card .queue-head h2{font-size:clamp(17px,1.25vw,22px);}
+.host-page .host-queue-card .queue{padding-right:4px;}
+.host-page .host-queue-card .queue li{gap:8px;padding:10px 3px;}
+.host-page .host-queue-card .song{flex:1 1 calc(100% - 76px);min-width:0;}
+.host-page .host-queue-card .song b{
+  font-size:clamp(13px,1vw,17px);
+  line-height:1.4;
+  white-space:normal;
+  overflow:visible;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
+.host-page .host-queue-card .song small{font-size:10px;}
+.host-page .host-queue-card .mini-preview{
+  flex:0 0 100px;
+  width:100px;
+  height:56px;
+  max-height:56px;
+  aspect-ratio:16/9;
+  margin:3px 0 2px 36px;
+  order:4;
+}
+.host-page .host-input-card{padding:10px;min-width:0;}
+.host-page .host-input-card .queue-head h2{font-size:16px;}
+.host-page .host-input-card .host-add-song{padding:8px;margin:0;}
+.host-page .host-input-card .host-song-form{display:flex;flex-direction:column;gap:6px;}
+.host-page .host-input-card .host-song-form input{font-size:12px;padding:8px;}
+.host-page .host-input-card .host-song-form button{font-size:12px;padding:7px 10px;}
+.host-page .host-input-card .host-song-search{font-size:12px;padding:8px;}
+.host-page .host-input-card .host-search-divider{font-size:11px;margin:8px 0 5px;}
+.host-page .host-input-card .host-search-status{font-size:10px;min-height:18px;}
+.host-page .host-input-card .host-search-results{max-height:22vh;gap:5px;}
+.host-page .host-input-card .host-search-result{padding:5px;gap:5px;}
+.host-page .host-input-card .host-search-thumb{width:58px;height:38px;}
+.host-page .host-input-card .host-search-info b{font-size:10px;}
+.host-page .host-input-card .host-search-info small{font-size:9px;}
+.host-page .host-input-card .host-search-add{font-size:9px;padding:5px 6px;}
+@media(max-width:1100px){
+  .host-page .host-layout{grid-template-columns:minmax(0,1.55fr) minmax(245px,.85fr);}
+  .host-page .host-input-card{grid-column:1/-1;max-height:34vh;}
+  .host-page .host-input-card .host-add-song{overflow-y:auto;}
+}
+@media(max-width:760px){
+  .host-page .host-layout{grid-template-columns:minmax(0,1fr);}
+  .host-page .host-input-card{grid-column:auto;max-height:42vh;}
+  .host-page .host-queue-card{max-height:42vh;}
+  .host-page .host-queue-card .queue{max-height:none;}
+}
