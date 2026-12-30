@@ -1,25 +1,24 @@
-let player=null,ready=false,lastSongId=null,state=null,previewOpenId=null,queueMarkup="",announcementToken=0,stageManualCompact=false;
+let player=null,ready=false,lastSongId=null,state=null,previewOpenId=null,queueMarkup="",announcementToken=0,stageManualCompact=false,songLoadAttempts=0;
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function previewMarkup(song){const id=esc(song.videoId);return '<div class="mini-preview"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist='+id+'&rel=0" title="ตัวอย่างเพลง '+esc(song.title)+'" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe></div>';}
 function renderQueue(d){const html=d.queue.map((s,i)=>'<li class="queue-song"><span class="num">'+(i+1)+'</span><span class="song"><b>'+esc(s.title)+'</b><small>ขอโดย '+esc(s.by)+'</small></span><button class="tiny" data-remove="'+esc(s.id)+'" aria-label="ลบเพลง">✕</button>'+previewMarkup(s)+'</li>').join('')||'<li class="empty-queue">ยังไม่มีเพลงในคิว</li>';if(html!==queueMarkup){document.getElementById('queue').innerHTML=html;queueMarkup=html;}}
 async function startCurrentSong(song){
   if(!ready||!song)return;
-  stageManualCompact=false;
-  document.body.classList.remove('stage-expanded');
-  updateStageToggle();
   const token=++announcementToken;
+  songLoadAttempts=0;
   window.setTimeout(()=>{
     if(token!==announcementToken||!state?.current||state.current.videoId!==song.videoId)return;
-    player.loadVideoById(song.videoId);
-  },150);
+    try{player.loadVideoById({videoId:song.videoId,startSeconds:0,suggestedQuality:'large'});}
+    catch(error){console.error('YouTube load failed',error);}
+  },300);
 }
 function updateStageToggle(){const btn=document.getElementById('stageToggleBtn');if(!btn)return;const expanded=document.body.classList.contains('stage-expanded');btn.textContent=expanded?'ย่อจอ ⤢':'⛶ ขยายจอ';btn.setAttribute('aria-label',expanded?'ย่อจอ':'ขยายจอ');}
 document.getElementById('stageToggleBtn')?.addEventListener('click',()=>{const expanded=document.body.classList.contains('stage-expanded');if(expanded){document.body.classList.remove('stage-expanded');stageManualCompact=true;}else{document.body.classList.add('stage-expanded');stageManualCompact=false;}updateStageToggle();});
-function onYouTubeIframeAPIReady(){player=new YT.Player('player',{height:'100%',width:'100%',videoId:'',playerVars:{autoplay:1,controls:1,rel:0},events:{onReady:()=>{ready=true;if(state?.current&&state.current.videoId!==lastSongId){lastSongId=state.current.id;startCurrentSong(state.current);}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){updateStageToggle();}if(e.data===YT.PlayerState.ENDED){if(!newYearSpecialTrack)showRandomScore(state?.current);newYearSpecialTrack=false;document.body.classList.remove('stage-expanded');stageManualCompact=false;updateStageToggle();control('next');}}}});}
+function onYouTubeIframeAPIReady(){player=new YT.Player('player',{height:'100%',width:'100%',videoId:'',playerVars:{autoplay:1,controls:1,rel:0},events:{onReady:()=>{ready=true;if(state?.current&&state.current.videoId!==lastSongId){lastSongId=state.current.id;startCurrentSong(state.current);}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){if(!stageManualCompact)document.body.classList.add('stage-expanded');updateStageToggle();}if(e.data===YT.PlayerState.ENDED){if(!newYearSpecialTrack)showRandomScore(state?.current);newYearSpecialTrack=false;document.body.classList.remove('stage-expanded');stageManualCompact=false;updateStageToggle();control('next');}},onError:e=>{console.error('YouTube player error',e.data);if(songLoadAttempts===0&&state?.current&&ready){songLoadAttempts++;const id=state.current.videoId;window.setTimeout(()=>{if(state?.current?.videoId===id){try{player.cueVideoById(id);player.playVideo();}catch(error){console.error(error);}}},500);}else{document.getElementById('nowPlaying').textContent='⚠️ วิดีโอนี้ไม่สามารถเล่นได้ กรุณาเลือกเพลงอื่น';}}}});}
 async function control(action,id){try{await fetch(`/api/rooms/${PARTY_KEY}/control`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id})});await refresh();}catch(e){console.error(e);}}
 function render(d){const previous=lastSongId;state=d;document.getElementById('roomTitle').innerHTML=`${esc(d.name)} <em>พร้อมลุย!</em>`;document.getElementById('count').textContent=d.queue.length+' เพลง';renderQueue(d);
 document.getElementById('nowPlaying').textContent=d.current?'🎤 กำลังเล่น: '+d.current.title:'ยังไม่มีเพลงที่กำลังเล่น';document.getElementById('emptyStage').style.display=d.current?'none':'flex';document.getElementById('roomStatus').textContent=d.closed?'● ปิดรับเพลงแล้ว':'● เปิดรับเพลง';document.getElementById('closeBtn').textContent=d.closed?'เปิดรับเพลง':'ปิดรับเพลง';
-if(d.current&&d.current.id!==previous&&ready){lastSongId=d.current.id;player.stopVideo();startCurrentSong(d.current);}if(!d.current){lastSongId=null;announcementToken++;document.body.classList.remove('stage-expanded');stageManualCompact=false;updateStageToggle();if(ready)player.stopVideo();}}
+if(d.current&&d.current.id!==previous&&ready){lastSongId=d.current.id;startCurrentSong(d.current);}if(!d.current){lastSongId=null;announcementToken++;document.body.classList.remove('stage-expanded');stageManualCompact=false;updateStageToggle();if(ready)player.stopVideo();}}
 document.getElementById('queue').addEventListener('click',e=>{const remove=e.target.closest('[data-remove]');if(remove)control('remove',remove.dataset.remove);});
 async function refresh(){try{const r=await fetch(`/api/rooms/${PARTY_KEY}`,{cache:'no-store'});if(r.ok)render(await r.json());}catch(e){console.error(e);}}
 document.getElementById('nextBtn').onclick=()=>control('next');document.getElementById('pauseBtn').onclick=()=>{if(ready)player.pauseVideo();control('pause');};document.getElementById('playBtn').onclick=()=>{if(ready)player.playVideo();control('play');};document.getElementById('clearBtn').onclick=()=>control('clear');document.getElementById('closeBtn').onclick=()=>control(state&&state.closed?'open':'close');refresh();setInterval(refresh,1800);
