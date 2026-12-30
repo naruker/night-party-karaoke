@@ -153,7 +153,7 @@ const hostPopupSongSearch=document.getElementById('hostPopupSongSearch');
 const hostPopupArtistSearch=document.getElementById('hostPopupArtistSearch');
 function openHostSearchPopup(){
   if(!hostSearchPopup)return;
-  if(hostPopupSongSearch&&hostSongSearch&&hostSongSearch.value.trim().length>=2&&!hostPopupSongSearch.value.trim())hostPopupSongSearch.value=hostSongSearch.value;
+  if(hostPopupSongSearch&&hostSongSearch&&hostSongSearch.value.trim().replace(/^karaoke\s*/i,'').trim().length>=4&&!hostPopupSongSearch.value.trim())hostPopupSongSearch.value=hostSongSearch.value;
   if(hostPopupArtistSearch&&hostArtistSearch&&hostArtistSearch.value.trim().length>=2&&!hostPopupArtistSearch.value.trim())hostPopupArtistSearch.value=hostArtistSearch.value;
   hostSearchPopup.classList.add('open');hostSearchPopup.setAttribute('aria-hidden','false');
 }
@@ -210,13 +210,13 @@ hostSongSearch?.addEventListener('input',()=>{
   const query=hostSongSearch.value.trim();
   window.clearTimeout(hostSearchTimer);hostSearchRequest++;
   clearHostSearchResults();
-  if(query.length<2){hostSearchStatus.textContent='เติมชื่อเพลงหรือศิลปินต่อท้ายคำว่า karaoke';lastHostSearchQuery='';return;}
+  if(query.replace(/^karaoke\s*/i,'').trim().length<4){hostSearchStatus.textContent='พิมพ์ชื่อเพลงหรือศิลปินอย่างน้อย 4 ตัวอักษร';lastHostSearchQuery='';return;}
   if(query===lastHostSearchQuery)return;
   hostSearchStatus.textContent='กำลังรอคำค้น...';
   hostSearchTimer=window.setTimeout(()=>{lastHostSearchQuery=query;searchHostYouTube(query);},850);
 });
 hostSongSearch?.addEventListener('keydown',event=>{
-  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(hostSearchTimer);const query=hostSongSearch.value.trim();if(query.length>=2){lastHostSearchQuery=query;searchHostYouTube(query);}}
+  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(hostSearchTimer);const query=hostSongSearch.value.trim();if(query.replace(/^karaoke\s*/i,'').trim().length>=4){lastHostSearchQuery=query;searchHostYouTube(query);}}
 });
 
  
@@ -246,7 +246,7 @@ hostArtistSearch?.addEventListener('input',()=>{
   const artist=hostArtistSearch.value.trim().replace(/\s+/g,' ');
   window.clearTimeout(hostArtistSearchTimer);hostArtistSearchRequest++;
   hostArtistSearchResults.replaceChildren();
-  if(artist.length<2){hostArtistSearchStatus.textContent='พิมพ์ชื่อศิลปินอย่างน้อย 2 ตัวอักษร';lastHostArtistQuery='';return;}
+  if(artist.length<4){hostArtistSearchStatus.textContent='พิมพ์ชื่อศิลปินอย่างน้อย 4 ตัวอักษร';lastHostArtistQuery='';return;}
   if(artist.toLocaleLowerCase()===lastHostArtistQuery)return;
   hostArtistSearchStatus.textContent='กำลังรอคำค้น...';
   hostArtistSearchTimer=window.setTimeout(()=>{lastHostArtistQuery=artist.toLocaleLowerCase();searchHostArtist(artist);},1200);
@@ -255,7 +255,7 @@ hostArtistSearch?.addEventListener('keydown',event=>{
   if(event.key==='Enter'){
     event.preventDefault();window.clearTimeout(hostArtistSearchTimer);
     const artist=hostArtistSearch.value.trim().replace(/\s+/g,' ');
-    if(artist.length>=2){lastHostArtistQuery=artist.toLocaleLowerCase();searchHostArtist(artist);}
+    if(artist.length>=4){lastHostArtistQuery=artist.toLocaleLowerCase();searchHostArtist(artist);}
   }
 });
 
@@ -265,22 +265,22 @@ let popupSongTimer=null,popupArtistTimer=null,popupSongLast='',popupArtistLast='
 hostPopupSongSearch?.addEventListener('input',()=>{
   const query=hostPopupSongSearch.value.trim();
   window.clearTimeout(popupSongTimer);hostSearchRequest++;
-  if(query.length<2){hostSearchPopupStatus.textContent='พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา';hostSearchPopupResults.replaceChildren();popupSongLast='';return;}
+  if(query.replace(/^karaoke\s*/i,'').trim().length<4){hostSearchPopupStatus.textContent='พิมพ์ชื่อเพลงอย่างน้อย 4 ตัวอักษรเพื่อค้นหา';hostSearchPopupResults.replaceChildren();popupSongLast='';return;}
   if(query===popupSongLast)return;
   hostSearchPopupStatus.textContent='กำลังรอคำค้น...';
   popupSongTimer=window.setTimeout(()=>{popupSongLast=query;lastHostSearchQuery=query;searchHostYouTube(query);},700);
 });
 hostPopupSongSearch?.addEventListener('keydown',event=>{
-  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(popupSongTimer);const query=hostPopupSongSearch.value.trim();if(query.length>=2){popupSongLast=query;lastHostSearchQuery=query;searchHostYouTube(query);}}
+  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(popupSongTimer);const query=hostPopupSongSearch.value.trim();if(query.replace(/^karaoke\s*/i,'').trim().length>=4){popupSongLast=query;lastHostSearchQuery=query;searchHostYouTube(query);}}
 });
 hostPopupArtistSearch?.addEventListener('input',()=>{
   const artist=hostPopupArtistSearch.value.trim().replace(/\\s+/g,' ');
   window.clearTimeout(popupArtistTimer);hostArtistSearchRequest++;
-  if(artist.length<2){hostSearchPopupStatus.textContent='พิมพ์ชื่อศิลปินอย่างน้อย 2 ตัวอักษร';hostSearchPopupResults.replaceChildren();popupArtistLast='';return;}
+  if(artist.length<4){hostSearchPopupStatus.textContent='พิมพ์ชื่อศิลปินอย่างน้อย 4 ตัวอักษร';hostSearchPopupResults.replaceChildren();popupArtistLast='';return;}
   if(artist.toLocaleLowerCase()===popupArtistLast)return;
   hostSearchPopupStatus.textContent='กำลังรอคำค้น...';
   popupArtistTimer=window.setTimeout(()=>{popupArtistLast=artist.toLocaleLowerCase();lastHostArtistQuery=popupArtistLast;searchHostArtist(artist);},800);
 });
 hostPopupArtistSearch?.addEventListener('keydown',event=>{
-  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(popupArtistTimer);const artist=hostPopupArtistSearch.value.trim().replace(/\\s+/g,' ');if(artist.length>=2){popupArtistLast=artist.toLocaleLowerCase();lastHostArtistQuery=popupArtistLast;searchHostArtist(artist);}}
+  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(popupArtistTimer);const artist=hostPopupArtistSearch.value.trim().replace(/\\s+/g,' ');if(artist.length>=4){popupArtistLast=artist.toLocaleLowerCase();lastHostArtistQuery=popupArtistLast;searchHostArtist(artist);}}
 });
