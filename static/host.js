@@ -235,7 +235,7 @@ async function searchHostArtist(query){
   }
 }
 hostArtistSearch?.addEventListener('input',()=>{
-  const artist=hostArtistSearch.value.trim().replace(/\\s+/g,' ');
+  const artist=hostArtistSearch.value.trim().replace(/\s+/g,' ');
   window.clearTimeout(hostArtistSearchTimer);hostArtistSearchRequest++;
   hostArtistSearchResults.replaceChildren();
   if(artist.length<2){hostArtistSearchStatus.textContent='พิมพ์ชื่อศิลปินอย่างน้อย 2 ตัวอักษร';lastHostArtistQuery='';return;}
@@ -246,7 +246,7 @@ hostArtistSearch?.addEventListener('input',()=>{
 hostArtistSearch?.addEventListener('keydown',event=>{
   if(event.key==='Enter'){
     event.preventDefault();window.clearTimeout(hostArtistSearchTimer);
-    const artist=hostArtistSearch.value.trim().replace(/\\s+/g,' ');
+    const artist=hostArtistSearch.value.trim().replace(/\s+/g,' ');
     if(artist.length>=2){lastHostArtistQuery=artist.toLocaleLowerCase();searchHostArtist(artist);}
   }
 });
