@@ -57,6 +57,10 @@
       <input id="hostSongSearch" class="host-song-search" type="search" value="karaoke " placeholder="karaoke + ชื่อเพลงหรือศิลปิน..." autocomplete="off">
       <div id="hostSearchStatus" class="host-search-status" aria-live="polite">พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา</div>
       <div id="hostSearchResults" class="host-search-results"></div>
+      <div class="host-search-divider">🎤 ค้นหาจากชื่อศิลปินโดยเฉพาะ</div>
+      <input id="hostArtistSearch" class="host-song-search" type="search" placeholder="พิมพ์ชื่อศิลปิน เช่น BIG ASS" autocomplete="off">
+      <div id="hostArtistSearchStatus" class="host-search-status" aria-live="polite">พิมพ์ชื่อศิลปิน แล้วระบบจะค้นหาเพลงคาราโอเกะให้</div>
+      <div id="hostArtistSearchResults" class="host-search-results"></div>
     </div>
     <ol id="queue" class="queue"></ol>
     <div class="admin-actions">
@@ -69,5 +73,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=14"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=15"></script>
 {% endblock %}
