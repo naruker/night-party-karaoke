@@ -470,3 +470,43 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--poster-yellow);
 .host-search-add{flex:none;padding:6px 8px;font-size:10px;white-space:nowrap;border-radius:8px}
 .host-search-add.added{background:linear-gradient(180deg,#dfff6c,#8dbd20);color:#341044;text-shadow:none}
 @media(max-width:760px){.host-search-results{max-height:260px}.host-search-thumb{width:84px;height:52px}.host-search-info b{font-size:11px}.host-search-add{font-size:11px}}
+
+
+/* Host usability update: compact 16:9 stage, larger search and queue */
+.host-page .host-layout{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);gap:16px}
+.host-page .stage-wrap{width:100%;aspect-ratio:16/9;height:auto;min-height:0}
+.host-page #player{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.host-page .empty-stage{position:absolute;inset:0;margin:0;width:100%;height:100%;aspect-ratio:auto}
+.host-page.stage-expanded .stage-wrap{aspect-ratio:auto}
+.host-page .side-card{padding:20px}
+.host-page .queue-head h2{font-size:23px}
+.host-page .queue-head span{font-size:14px}
+.host-page .queue{max-height:48vh}
+.host-page .queue li{padding:13px 6px;gap:12px}
+.host-page .num{width:32px;height:32px;font-size:15px}
+.host-page .song b{font-size:16px;line-height:1.4}
+.host-page .song small{font-size:13px}
+.host-page .host-add-song{padding:13px;margin:12px 0}
+.host-page .host-add-song label{font-size:15px}
+.host-page .host-song-form input{font-size:15px;padding:12px}
+.host-page .host-song-form button{font-size:14px;padding:10px 14px}
+.host-page .host-song-search{font-size:15px;padding:12px}
+.host-page .host-search-divider{font-size:13px;margin:12px 0 8px}
+.host-page .host-search-status{font-size:12px;min-height:22px}
+.host-page .host-search-results{max-height:32vh;gap:8px}
+.host-page .host-search-result{padding:9px;gap:10px}
+.host-page .host-search-thumb{width:96px;height:60px}
+.host-page .host-search-info b{font-size:13px}
+.host-page .host-search-info small{font-size:11px}
+.host-page .host-search-add{font-size:12px;padding:8px 10px}
+@media(max-width:900px){
+ .host-page .host-layout{grid-template-columns:minmax(0,1fr)}
+ .host-page .side-card{padding:14px}
+ .host-page .queue{max-height:42vh}
+}
+@media(max-width:760px){
+ .host-page .host-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .host-page .host-song-search{font-size:14px}
+ .host-page .song b{font-size:15px}
+ .host-page .queue{max-height:38vh}
+}
