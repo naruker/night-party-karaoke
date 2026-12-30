@@ -157,9 +157,9 @@ const hostSearchStatus=document.getElementById('hostSearchStatus');
 const hostSearchResults=document.getElementById('hostSearchResults');
 let hostSearchTimer=null,hostSearchRequest=0,lastHostSearchQuery='';
 function clearHostSearchResults(){if(hostSearchResults)hostSearchResults.replaceChildren();}
-function renderHostSearchResults(items){
-  clearHostSearchResults();
-  if(!items.length){hostSearchStatus.textContent='ไม่พบเพลงที่ตรงกับคำค้น ลองพิมพ์ชื่อเพลงหรือศิลปินใหม่ครับ';return;}
+function renderHostSearchResults(items, resultsEl=hostSearchResults, statusEl=hostSearchStatus){
+  resultsEl.replaceChildren();
+  if(!items.length){statusEl.textContent='ไม่พบเพลงที่ตรงกับคำค้น ลองพิมพ์ชื่อเพลงหรือศิลปินใหม่ครับ';return;}
   hostSearchStatus.textContent='พบ '+items.length+' เพลง — กดเพิ่มเข้าคิวได้เลย';
   items.forEach(item=>{
     const card=document.createElement('div');card.className='host-search-result';
@@ -182,7 +182,7 @@ function renderHostSearchResults(items){
         await refresh();
       }catch(error){add.disabled=false;add.textContent='ลองอีกครั้ง';hostSearchStatus.textContent=error.message||'เพิ่มเพลงไม่สำเร็จ';}
     });
-    info.append(title,channel);card.append(img,info,add);hostSearchResults.appendChild(card);
+    info.append(title,channel);card.append(img,info,add);resultsEl.appendChild(card);
   });
 }
 async function searchHostYouTube(query){
@@ -210,4 +210,43 @@ hostSongSearch?.addEventListener('input',()=>{
 });
 hostSongSearch?.addEventListener('keydown',event=>{
   if(event.key==='Enter'){event.preventDefault();window.clearTimeout(hostSearchTimer);const query=hostSongSearch.value.trim();if(query.length>=2){lastHostSearchQuery=query;searchHostYouTube(query);}}
+});
+
+ 
+// Dedicated artist-only search: append "karaoke" automatically to the artist name.
+const hostArtistSearch=document.getElementById('hostArtistSearch');
+const hostArtistSearchStatus=document.getElementById('hostArtistSearchStatus');
+const hostArtistSearchResults=document.getElementById('hostArtistSearchResults');
+let hostArtistSearchTimer=null,hostArtistSearchRequest=0,lastHostArtistQuery='';
+async function searchHostArtist(query){
+  const requestId=++hostArtistSearchRequest;
+  hostArtistSearchStatus.textContent='กำลังค้นหาเพลงคาราโอเกะของศิลปิน...';
+  try{
+    const searchTerm=query+' karaoke';
+    const response=await fetch('/api/youtube/search?q='+encodeURIComponent(searchTerm),{cache:'no-store'});
+    const data=await response.json();
+    if(requestId!==hostArtistSearchRequest)return;
+    if(!response.ok)throw new Error(data.error||'ค้นหาไม่สำเร็จ');
+    renderHostSearchResults(data.items||[],hostArtistSearchResults,hostArtistSearchStatus);
+  }catch(error){
+    if(requestId!==hostArtistSearchRequest)return;
+    hostArtistSearchResults.replaceChildren();
+    hostArtistSearchStatus.textContent=error.message||'ค้นหาไม่สำเร็จ กรุณาลองใหม่';
+  }
+}
+hostArtistSearch?.addEventListener('input',()=>{
+  const artist=hostArtistSearch.value.trim().replace(/\\s+/g,' ');
+  window.clearTimeout(hostArtistSearchTimer);hostArtistSearchRequest++;
+  hostArtistSearchResults.replaceChildren();
+  if(artist.length<2){hostArtistSearchStatus.textContent='พิมพ์ชื่อศิลปินอย่างน้อย 2 ตัวอักษร';lastHostArtistQuery='';return;}
+  if(artist.toLocaleLowerCase()===lastHostArtistQuery)return;
+  hostArtistSearchStatus.textContent='กำลังรอคำค้น...';
+  hostArtistSearchTimer=window.setTimeout(()=>{lastHostArtistQuery=artist.toLocaleLowerCase();searchHostArtist(artist);},1200);
+});
+hostArtistSearch?.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){
+    event.preventDefault();window.clearTimeout(hostArtistSearchTimer);
+    const artist=hostArtistSearch.value.trim().replace(/\\s+/g,' ');
+    if(artist.length>=2){lastHostArtistQuery=artist.toLocaleLowerCase();searchHostArtist(artist);}
+  }
 });
