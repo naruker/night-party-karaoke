@@ -154,7 +154,7 @@ const hostPopupArtistSearch=document.getElementById('hostPopupArtistSearch');
 function openHostSearchPopup(){
   if(!hostSearchPopup)return;
   if(hostPopupSongSearch&&hostSongSearch&&hostSongSearch.value.trim().replace(/^karaoke\s*/i,'').trim().length>=4&&!hostPopupSongSearch.value.trim())hostPopupSongSearch.value=hostSongSearch.value;
-  if(hostPopupArtistSearch&&hostArtistSearch&&hostArtistSearch.value.trim().length>=2&&!hostPopupArtistSearch.value.trim())hostPopupArtistSearch.value=hostArtistSearch.value;
+  if(hostPopupArtistSearch&&hostArtistSearch&&hostArtistSearch.value.trim().length>=4&&!hostPopupArtistSearch.value.trim())hostPopupArtistSearch.value=hostArtistSearch.value;
   hostSearchPopup.classList.add('open');hostSearchPopup.setAttribute('aria-hidden','false');
 }
 function closeHostSearchPopup(){if(!hostSearchPopup)return;hostSearchPopup.classList.remove('open');hostSearchPopup.setAttribute('aria-hidden','true');}
