@@ -149,3 +149,65 @@ function updateNewYearCountdown(){
   }
 }
 updateNewYearCountdown();setInterval(updateNewYearCountdown,250);
+
+
+// Search YouTube directly from the host screen; add results through the existing queue API.
+const hostSongSearch=document.getElementById('hostSongSearch');
+const hostSearchStatus=document.getElementById('hostSearchStatus');
+const hostSearchResults=document.getElementById('hostSearchResults');
+let hostSearchTimer=null,hostSearchRequest=0,lastHostSearchQuery='';
+function clearHostSearchResults(){if(hostSearchResults)hostSearchResults.replaceChildren();}
+function renderHostSearchResults(items){
+  clearHostSearchResults();
+  if(!items.length){hostSearchStatus.textContent='ไม่พบเพลงที่ตรงกับคำค้น ลองพิมพ์ชื่อเพลงหรือศิลปินใหม่ครับ';return;}
+  hostSearchStatus.textContent='พบ '+items.length+' เพลง — กดเพิ่มเข้าคิวได้เลย';
+  items.forEach(item=>{
+    const card=document.createElement('div');card.className='host-search-result';
+    const img=document.createElement('img');img.className='host-search-thumb';img.alt='ภาพปกเพลง';img.loading='lazy';img.src=item.thumbnail||'';
+    const info=document.createElement('div');info.className='host-search-info';
+    const title=document.createElement('b');title.textContent=item.title||'เพลงจาก YouTube';
+    const channel=document.createElement('small');channel.textContent=item.channel||'YouTube';
+    const add=document.createElement('button');add.type='button';add.className='host-search-add';add.textContent='＋ เพิ่มคิว';
+    add.addEventListener('click',async()=>{
+      add.disabled=true;add.textContent='กำลังเพิ่ม...';
+      try{
+        const response=await fetch('/api/rooms/'+PARTY_KEY+'/queue',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({url:'https://www.youtube.com/watch?v='+item.videoId,title:item.title,by:'เจ้าภาพ'})
+        });
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error||'เพิ่มเพลงไม่สำเร็จ');
+        add.textContent='✓ เพิ่มแล้ว';add.classList.add('added');
+        hostSearchStatus.textContent='🎉 เพิ่ม "'+item.title+'" เข้าคิวเรียบร้อยแล้ว';
+        await refresh();
+      }catch(error){add.disabled=false;add.textContent='ลองอีกครั้ง';hostSearchStatus.textContent=error.message||'เพิ่มเพลงไม่สำเร็จ';}
+    });
+    info.append(title,channel);card.append(img,info,add);hostSearchResults.appendChild(card);
+  });
+}
+async function searchHostYouTube(query){
+  const requestId=++hostSearchRequest;
+  hostSearchStatus.textContent='กำลังค้นหาเพลง...';
+  try{
+    const response=await fetch('/api/youtube/search?q='+encodeURIComponent(query),{cache:'no-store'});
+    const data=await response.json();
+    if(requestId!==hostSearchRequest)return;
+    if(!response.ok)throw new Error(data.error||'ค้นหาไม่สำเร็จ');
+    renderHostSearchResults(data.items||[]);
+  }catch(error){
+    if(requestId!==hostSearchRequest)return;
+    clearHostSearchResults();hostSearchStatus.textContent=error.message||'ค้นหาไม่สำเร็จ กรุณาลองใหม่';
+  }
+}
+hostSongSearch?.addEventListener('input',()=>{
+  const query=hostSongSearch.value.trim();
+  window.clearTimeout(hostSearchTimer);hostSearchRequest++;
+  clearHostSearchResults();
+  if(query.length<2){hostSearchStatus.textContent='พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา';lastHostSearchQuery='';return;}
+  if(query===lastHostSearchQuery)return;
+  hostSearchStatus.textContent='กำลังรอคำค้น...';
+  hostSearchTimer=window.setTimeout(()=>{lastHostSearchQuery=query;searchHostYouTube(query);},850);
+});
+hostSongSearch?.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();window.clearTimeout(hostSearchTimer);const query=hostSongSearch.value.trim();if(query.length>=2){lastHostSearchQuery=query;searchHostYouTube(query);}}
+});
