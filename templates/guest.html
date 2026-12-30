@@ -20,6 +20,34 @@
     <button id="addBtn">➕ เพิ่มเพลงเข้าคิว</button>
   </div>
   <div id="feedback" class="feedback" aria-live="polite"></div>
+  <section class="guest-youtube-search" aria-label="ค้นหาเพลงจาก YouTube">
+    <h2>🔎 ค้นหาเพลงจาก YouTube</h2>
+    <p>พิมพ์อย่างน้อย 4 ตัวอักษร แล้วเลือกเพลงเพิ่มเข้าคิวได้เลย</p>
+    <label for="guestSongSearch">🎵 ค้นหาเพลงหรือศิลปิน</label>
+    <input id="guestSongSearch" class="guest-search-input" type="search" value="karaoke " placeholder="เช่น bodyslam karaoke" autocomplete="off">
+    <label for="guestArtistSearch">🎤 ค้นหาจากชื่อศิลปิน</label>
+    <input id="guestArtistSearch" class="guest-search-input" type="search" placeholder="เช่น BIG ASS" autocomplete="off">
+    <div id="guestSearchHint" class="guest-search-hint" aria-live="polite">พิมพ์คำค้นหาเพื่อเลือกเพลงจาก YouTube</div>
+  </section>
+  <div id="guestSearchPopup" class="guest-search-popup" aria-hidden="true">
+    <div class="guest-search-backdrop" data-guest-search-close></div>
+    <section class="guest-search-panel" role="dialog" aria-modal="true" aria-labelledby="guestSearchTitle">
+      <div class="guest-search-head">
+        <div><h2 id="guestSearchTitle">🎶 เลือกเพลงที่ต้องการ</h2><p>แตะเพิ่มเข้าคิวได้ทันที</p></div>
+        <button type="button" class="guest-search-close" data-guest-search-close aria-label="ปิด">✕</button>
+      </div>
+      <div class="guest-search-tools">
+        <label>🎵 ค้นหาเพลงหรือศิลปิน
+          <input id="guestPopupSongSearch" class="guest-search-input" type="search" value="karaoke " placeholder="พิมพ์ชื่อเพลงหรือศิลปิน" autocomplete="off">
+        </label>
+        <label>🎤 ค้นหาจากชื่อศิลปิน
+          <input id="guestPopupArtistSearch" class="guest-search-input" type="search" placeholder="พิมพ์ชื่อศิลปิน" autocomplete="off">
+        </label>
+      </div>
+      <div id="guestPopupSearchStatus" class="guest-search-status" aria-live="polite">พิมพ์อย่างน้อย 4 ตัวอักษรเพื่อค้นหา</div>
+      <div id="guestPopupSearchResults" class="guest-search-results"></div>
+    </section>
+  </div>
   <section class="guest-party-tools">
     <h2>💖 ส่งกำลังใจให้คนบนเวที</h2>
     <div class="cheer-buttons">
@@ -41,5 +69,5 @@
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='guest.js') }}?v=8"></script>
+<script src="{{ url_for('static',filename='guest.js') }}?v=9"></script>
 {% endblock %}
