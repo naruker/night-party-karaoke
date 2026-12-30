@@ -69,8 +69,19 @@
     </div>
   </aside>
 </div>
+<div id="hostSearchPopup" class="host-search-popup" aria-hidden="true">
+  <div class="host-search-popup-backdrop" data-search-popup-close></div>
+  <section class="host-search-popup-panel" role="dialog" aria-modal="true" aria-labelledby="hostSearchPopupTitle">
+    <div class="host-search-popup-head">
+      <div><h2 id="hostSearchPopupTitle">🎵 ผลการค้นหาเพลง</h2><p>เลือกเพลงที่ต้องการ แล้วกดเพิ่มเข้าคิวได้ทันที</p></div>
+      <button type="button" class="host-search-popup-close" data-search-popup-close aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <div id="hostSearchPopupStatus" class="host-search-popup-status" aria-live="polite"></div>
+    <div id="hostSearchPopupResults" class="host-search-popup-results"></div>
+  </section>
+</div>
 {% endblock %}
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="{{ url_for('static',filename='host.js') }}?v=18"></script>
+<script src="{{ url_for('static',filename='host.js') }}?v=19"></script>
 {% endblock %}
