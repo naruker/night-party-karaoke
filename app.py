@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request, jsonify, url_for, abort
 from werkzeug.middleware.proxy_fix import ProxyFix
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, urlencode
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 from psycopg.types.json import Jsonb
 import psycopg
 import secrets, threading, time, os, logging, json
@@ -17,6 +18,7 @@ if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
 rooms = {}
 party_events = {}
+youtube_search_cache = {}
 lock = threading.RLock()
 
 def db_connect():
@@ -151,6 +153,73 @@ def room_state(key):
     room = get_room(key)
     if room is None: abort(404)
     return jsonify(snapshot(room))
+
+
+@app.get("/api/youtube/search")
+def youtube_search():
+    api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not api_key:
+        return jsonify({"error": "ยังไม่ได้ตั้งค่า YouTube API Key ใน Render"}), 503
+    query = (request.args.get("q") or "").strip()
+    if len(query) < 2:
+        return jsonify({"items": []})
+    if len(query) > 100:
+        query = query[:100]
+    cache_key = query.casefold()
+    now = time.time()
+    cached = youtube_search_cache.get(cache_key)
+    if cached and cached["expires"] > now:
+        return jsonify({"items": cached["items"], "cached": True})
+    params = urlencode({
+        "part": "snippet",
+        "type": "video",
+        "videoEmbeddable": "true",
+        "maxResults": 8,
+        "regionCode": "TH",
+        "relevanceLanguage": "th",
+        "safeSearch": "none",
+        "q": query,
+        "key": api_key
+    })
+    req = Request(
+        "https://www.googleapis.com/youtube/v3/search?" + params,
+        headers={"User-Agent": "NightPartyKaraoke/1.0"}
+    )
+    try:
+        with urlopen(req, timeout=8) as response:
+            result = json.loads(response.read(1024 * 1024).decode("utf-8"))
+        items = []
+        for item in result.get("items", []):
+            vid = (item.get("id") or {}).get("videoId")
+            snippet = item.get("snippet") or {}
+            if not vid or len(vid) != 11:
+                continue
+            thumbs = snippet.get("thumbnails") or {}
+            thumb = (thumbs.get("medium") or thumbs.get("default") or {}).get("url") or ""
+            items.append({
+                "videoId": vid,
+                "title": (snippet.get("title") or "เพลงจาก YouTube")[:180],
+                "channel": (snippet.get("channelTitle") or "")[:100],
+                "thumbnail": thumb
+            })
+        if len(youtube_search_cache) > 250:
+            for key in list(youtube_search_cache)[:100]:
+                youtube_search_cache.pop(key, None)
+        youtube_search_cache[cache_key] = {"items": items, "expires": now + 180}
+        return jsonify({"items": items, "cached": False})
+    except HTTPError as exc:
+        try:
+            detail = json.loads(exc.read(200000).decode("utf-8"))
+            reason = detail.get("error", {}).get("errors", [{}])[0].get("reason", "")
+        except Exception:
+            reason = ""
+        if reason in ("quotaExceeded", "dailyLimitExceeded"):
+            return jsonify({"error": "โควตาค้นหา YouTube วันนี้เต็มแล้ว ลองใหม่วันพรุ่งนี้ได้ครับ"}), 429
+        app.logger.warning("YouTube search API returned HTTP %s (%s)", exc.code, reason)
+        return jsonify({"error": "YouTube ไม่อนุญาตให้ค้นหาในขณะนี้ กรุณาตรวจสอบ API Key และการเปิดใช้ YouTube Data API v3"}), 502
+    except (URLError, TimeoutError, json.JSONDecodeError) as exc:
+        app.logger.warning("YouTube search request failed: %s", exc)
+        return jsonify({"error": "เชื่อมต่อ YouTube ไม่สำเร็จ กรุณาลองอีกครั้ง"}), 502
 
 @app.post("/api/rooms/<key>/queue")
 def add_song(key):
