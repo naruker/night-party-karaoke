@@ -4,6 +4,7 @@ function previewMarkup(song){const id=esc(song.videoId);return '<div class="mini
 function renderQueue(d){const html=d.queue.map((s,i)=>'<li class="queue-song"><span class="num">'+(i+1)+'</span><span class="song"><b>'+esc(s.title)+'</b><small>ขอโดย '+esc(s.by)+'</small></span><button class="tiny" data-remove="'+esc(s.id)+'" aria-label="ลบเพลง">✕</button>'+previewMarkup(s)+'</li>').join('')||'<li class="empty-queue">ยังไม่มีเพลงในคิว</li>';if(html!==queueMarkup){document.getElementById('queue').innerHTML=html;queueMarkup=html;}}
 async function startCurrentSong(song){
   if(!ready||!song)return;
+  stageManualCompact=false;
   const token=++announcementToken;
   songLoadAttempts=0;
   window.setTimeout(()=>{
